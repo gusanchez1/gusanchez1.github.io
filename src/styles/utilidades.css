@@ -1,0 +1,224 @@
+/* Peças usadas em mais de uma página. O que é de um componente só fica no próprio arquivo .astro. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+html:not(.js) .so-js {
+  display: none !important;
+}
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.ico {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+}
+
+/* Textos */
+.lede {
+  font-size: 1.25rem;
+  max-width: 36em;
+  color: var(--muted);
+}
+.rotulo {
+  font-family: var(--f-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.nota {
+  font-size: 0.9375rem;
+  color: var(--muted);
+  max-width: 68ch;
+}
+.estado {
+  font-weight: 700;
+  color: var(--accent-text);
+  margin-block: var(--s2);
+}
+.prosa {
+  max-width: 68ch;
+}
+.prosa p + p {
+  margin-top: var(--s4);
+}
+.marcada li {
+  position: relative;
+  padding-left: var(--s5);
+  margin-block: var(--s2);
+  max-width: 68ch;
+}
+.marcada li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  width: 0.5rem;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* Botões e links */
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3) var(--s4);
+  margin-top: var(--s5);
+}
+.acoes + .nota {
+  margin-top: var(--s3);
+}
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: var(--s2) min(var(--s5), 7.5vw);
+  border: 1.5px solid transparent;
+  border-radius: var(--r2);
+  font: 600 1rem/1.3 var(--f-body);
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color 0.18s,
+    border-color 0.18s,
+    transform 0.18s;
+}
+.botao span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.botao:active {
+  transform: translateY(1px);
+}
+.botao--primario {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.botao--primario:hover {
+  background: var(--accent-hover);
+  color: var(--on-accent);
+}
+.botao--secundario {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+.botao--secundario:hover {
+  border-color: var(--accent-text);
+  color: var(--accent-text);
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+.icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--r2);
+  background: none;
+  cursor: pointer;
+}
+.icone:hover {
+  border-color: var(--line-strong);
+}
+.icone .ico {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+.seguir {
+  background: none;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r2);
+  min-height: 2.75rem;
+  padding: var(--s2) var(--s4);
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+/* O estado "seguindo o sistema" não depende só do preenchimento. */
+.seguir[aria-pressed='true'] {
+  background: var(--surface-2);
+}
+.seguir[aria-pressed='true']::before {
+  content: '✓ ' / '';
+}
+@media (min-width: 40.01em) {
+  .seguir {
+    white-space: nowrap;
+  }
+}
+
+/* Seções */
+.secao {
+  padding-block: var(--secao);
+}
+.compacta {
+  padding-block: var(--s7);
+}
+.faixa {
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+}
+/* Traço curto de destaque: a assinatura dos títulos de seção. */
+.h-secao::before {
+  content: '';
+  display: block;
+  width: 2.5rem;
+  height: 4px;
+  margin-bottom: var(--s3);
+  background: var(--accent);
+}
+.compacta h2.h-secao {
+  margin-bottom: var(--s5);
+  font-size: 1.75rem;
+}
+
+/* Ficha do projeto: linhas de rótulo e valor */
+.ficha {
+  /* Empilha pela largura do bloco medida no tamanho do texto: assim vale também com texto ampliado. */
+  container-type: inline-size;
+  border-top: 2px solid var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.ficha > div {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 9rem) minmax(0, 1fr);
+  gap: var(--s4);
+  padding-block: var(--s3);
+  border-bottom: 1px solid var(--line);
+}
+.ficha dt {
+  color: var(--muted);
+}
+.ficha dd {
+  font-weight: 600;
+}
+@container (max-width: 19em) {
+  .ficha > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}

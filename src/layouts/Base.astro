@@ -1,0 +1,136 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/utilidades.css';
+import bricolage from '../assets/fonts/bricolage-grotesque.woff2?url';
+import sourceSans from '../assets/fonts/source-sans-3.woff2?url';
+import Cabecalho from '../components/Cabecalho.astro';
+import DialogoImagem from '../components/DialogoImagem.astro';
+import Rodape from '../components/Rodape.astro';
+import { site } from '../data/site.ts';
+import { dicionarios } from '../i18n/index.ts';
+import { outroIdioma, type Idioma, type Pagina } from '../i18n/rotas.ts';
+import { absoluto, comBase } from '../lib/url.ts';
+
+interface Props {
+  idioma: Idioma;
+  pagina: Pagina | 'caso' | '404';
+  titulo: string;
+  descricao: string;
+  /** Caminho desta página e da equivalente no outro idioma, sem o BASE_PATH. */
+  caminho: string;
+  caminhoOutro: string;
+}
+const { idioma, pagina, titulo, descricao, caminho, caminhoOutro } = Astro.props;
+const t = dicionarios[idioma];
+const publico = process.env.PORTFOLIO_PUBLICO === '1';
+const naoEncontrada = pagina === '404';
+const tituloCompleto = pagina === 'home' ? titulo : `${titulo} · ${site.nome}`;
+const url = absoluto(caminho, Astro.site);
+const caminhoPt = idioma === 'pt' ? caminho : caminhoOutro;
+const caminhoEn = idioma === 'en' ? caminho : caminhoOutro;
+const alternativas = [
+  ['pt-BR', absoluto(caminhoPt, Astro.site)],
+  ['en', absoluto(caminhoEn, Astro.site)],
+  ['x-default', absoluto(caminhoPt, Astro.site)],
+];
+const imagemSocial = absoluto(idioma === 'pt' ? 'og-image.png' : 'og-image-en.png', Astro.site);
+const altSocial = `${site.nome} · ${t.cargo}`;
+const pessoa = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.nome,
+  url: absoluto(idioma === 'pt' ? '' : 'en/', Astro.site),
+  image: absoluto('images/gustavo-avelino-sanchez.webp', Astro.site),
+  jobTitle: t.cargo,
+  description: t.hero.apoio,
+  address: { '@type': 'PostalAddress', addressLocality: 'São Paulo', addressRegion: 'SP', addressCountry: 'BR' },
+  sameAs: [site.github, site.linkedin],
+};
+---
+
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descricao} />
+    <meta name="author" content={site.nome} />
+    {(!publico || naoEncontrada) && <meta name="robots" content={publico ? 'noindex' : 'noindex, nofollow'} />}
+    {
+      !naoEncontrada && (
+        <>
+          <link rel="canonical" href={url} />
+          {alternativas.map(([lang, href]) => (<link rel="alternate" hreflang={lang} href={href} />))}
+          <meta property="og:type" content={pagina === 'home' ? 'profile' : 'website'} />
+          <meta property="og:site_name" content={site.nome} />
+          <meta property="og:locale" content={t.ogLocale} />
+          <meta property="og:locale:alternate" content={dicionarios[outroIdioma(idioma)].ogLocale} />
+          <meta property="og:title" content={tituloCompleto} />
+          <meta property="og:description" content={descricao} />
+          <meta property="og:url" content={url} />
+          <meta property="og:image" content={imagemSocial} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content={altSocial} />
+          <meta name="twitter:card" content="summary_large_image" />
+          <meta name="twitter:image" content={imagemSocial} />
+          <meta name="twitter:image:alt" content={altSocial} />
+        </>
+      )
+    }
+    {pagina === 'home' && idioma === 'pt' && <meta name="google-site-verification" content={site.verificacaoGoogle} />}
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f7fb" data-padrao="#f4f7fb" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131112" data-padrao="#131112" />
+    <link rel="icon" href={comBase('favicon.ico')} sizes="32x32" />
+    <link rel="icon" href={comBase('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={comBase('apple-touch-icon.png')} />
+    {/* Antes da pintura: marca que há JavaScript e aplica o tema escolhido. */}
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          var t = localStorage.getItem('tema');
+          if (t === 'light' || t === 'dark') d.dataset.tema = t;
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" href={bricolage} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sourceSans} as="font" type="font/woff2" crossorigin />
+    {pagina === 'home' && <script type="application/ld+json" is:inline set:html={JSON.stringify(pessoa).replace(/</g, '\\u003c')} />}
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">{t.pular}</a>
+    <Cabecalho idioma={idioma} pagina={pagina} caminhoOutro={caminhoOutro} />
+    <main id="conteudo" tabindex="-1">
+      <slot />
+    </main>
+    <Rodape idioma={idioma} />
+    <DialogoImagem idioma={idioma} />
+    {!publico && <aside class="previa" data-previa-privada aria-label={t.previa}><p class="wrap">{t.previa}</p></aside>}
+  </body>
+</html>
+
+<style is:global>
+  .pular {
+    position: absolute;
+    left: var(--s4);
+    top: -10rem;
+    z-index: 20;
+    background: var(--surface);
+    padding: var(--s3) var(--s4);
+  }
+  .pular:focus {
+    top: var(--s3);
+  }
+  /* Só existe na prévia privada; a versão pública não tem este bloco. */
+  .previa {
+    border-top: 2px dashed var(--line-strong);
+    padding-block: var(--s3);
+    font-size: 0.875rem;
+    text-align: center;
+  }
+</style>

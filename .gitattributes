@@ -1,0 +1,7 @@
+# Os materiais são conferidos por SHA-256: os bytes do checkout precisam ser os mesmos no Windows e no Linux.
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.webp binary
+*.ico binary
+*.woff2 binary

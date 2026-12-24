@@ -1,0 +1,84 @@
+---
+import TituloPagina from '../components/TituloPagina.astro';
+import { dicionarios } from '../i18n/index.ts';
+import { outroIdioma, rotaCaso, rotas, type Idioma } from '../i18n/rotas.ts';
+import Base from '../layouts/Base.astro';
+import { listarProjetos } from '../lib/projetos.ts';
+import { comBase } from '../lib/url.ts';
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const t = dicionarios[idioma];
+const exemplo = (await listarProjetos()).find((p) => p.id === t.servicoComCaso.projeto)?.textos[idioma];
+---
+
+<Base idioma={idioma} pagina="servicos" titulo={t.paginas.servicos.titulo} descricao={t.paginas.servicos.descricao} caminho={rotas[idioma].servicos} caminhoOutro={rotas[outroIdioma(idioma)].servicos}>
+  <TituloPagina titulo={t.secoes.servicos} lede={t.servicosIntro} />
+  <div class="secao">
+    <div class="wrap">
+      <ul class="detalhe">
+        {
+          t.servicos.map(([nome, texto, itens], i) => (
+            <li>
+              <h2>{nome}</h2>
+              <div>
+                <p>{texto}</p>
+                <ul class="marcada">{itens.map((item) => <li>{item}</li>)}</ul>
+                {i === t.servicoComCaso.indice && exemplo?.caso && (
+                  <p><a class="link" href={comBase(rotaCaso(idioma, exemplo.slug))}>{t.acoes.caso}</a></p>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+  <section class="secao faixa" aria-labelledby="etapas-t">
+    <div class="wrap">
+      <h2 id="etapas-t">{t.etapasTitulo}</h2>
+      <ol class="etapas">{t.etapas.map(([nome, texto]) => (<li><h3>{nome}</h3><p>{texto}</p></li>))}</ol>
+      <div class="acoes"><a class="botao botao--primario" href={comBase(rotas[idioma].contato)}>{t.acoes.falar}</a></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .detalhe > li {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+    gap: var(--s4) var(--s7);
+    padding-block: var(--s6);
+    border-top: 1px solid var(--line-strong);
+  }
+  .detalhe h2 {
+    font-size: 1.625rem;
+  }
+  .detalhe p {
+    max-width: 68ch;
+  }
+  .detalhe .marcada {
+    margin-top: var(--s3);
+  }
+  .etapas {
+    counter-reset: etapa;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+    gap: var(--s6);
+    margin-top: var(--s6);
+  }
+  .etapas li {
+    counter-increment: etapa;
+    border-top: 2px solid var(--accent);
+    padding-top: var(--s3);
+  }
+  .etapas h3 {
+    font-size: 1.125rem;
+    margin-bottom: var(--s2);
+  }
+  .etapas h3::before {
+    content: counter(etapa) '. ';
+  }
+</style>

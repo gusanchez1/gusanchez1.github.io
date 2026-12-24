@@ -1,0 +1,19 @@
+---
+const caminhos = {
+  sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  lua: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  fechar: '<path d="M6 6l12 12M18 6 6 18"/>',
+  fora: '<path d="M7 17 17 7M9 7h8v8"/>',
+  seta: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  baixar: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+  copiar: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+};
+interface Props {
+  nome: keyof typeof caminhos;
+  class?: string;
+}
+const { nome, class: classe } = Astro.props;
+---
+
+<svg class:list={['ico', classe]} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={caminhos[nome]} />

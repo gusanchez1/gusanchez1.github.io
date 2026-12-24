@@ -1,0 +1,327 @@
+---
+import Chamada from '../components/Chamada.astro';
+import Diagrama from '../components/Diagrama.astro';
+import Ficha from '../components/Ficha.astro';
+import Figura from '../components/Figura.astro';
+import LinkExterno from '../components/LinkExterno.astro';
+import { dicionarios } from '../i18n/index.ts';
+import { outroIdioma, rotaCaso, rotas, type Idioma } from '../i18n/rotas.ts';
+import Base from '../layouts/Base.astro';
+import { blocosDeTelas, capaDe, listarProjetos, type Projeto } from '../lib/projetos.ts';
+import { comBase } from '../lib/url.ts';
+
+interface Props {
+  idioma: Idioma;
+  projeto: Projeto;
+}
+const { idioma, projeto } = Astro.props;
+const t = dicionarios[idioma];
+const textos = projeto.textos[idioma];
+const caso = textos.caso!;
+const outro = outroIdioma(idioma);
+const capa = capaDe(projeto);
+const blocos = blocosDeTelas(projeto, idioma);
+const demonstracao = projeto.imagens.some((i) => i.demonstracao);
+// Agenda semanal e outras telas quase quadradas ocupam a linha inteira, sem perder a proporção.
+const inteira = (i: Projeto['imagens'][number]) => {
+  const maior = i.desktop.fontes.at(-1) as { width: number; height: number };
+  const razao = maior.width / maior.height;
+  return razao >= 0.8 && razao < 1.2;
+};
+// A única tela estreita de um grupo que já tem outra na linha inteira também ocupa a linha, para não sobrar sozinha.
+const larga = (grupo: Projeto['imagens'], i: Projeto['imagens'][number]) => inteira(i) || (grupo.length > 1 && grupo.filter((x) => !inteira(x)).length === 1);
+const haOutros = (await listarProjetos()).length > 1;
+const ficha: [string, string][] = projeto.tecnologias ? [...caso.ficha, [t.caso.baseTecnica, projeto.tecnologias.join(', ')]] : caso.ficha;
+// Seções sem conteúdo não aparecem, nem no índice.
+const secoes = (
+  [
+    ['problema', caso.problema],
+    ['solucao', caso.solucao],
+    ['valor', caso.ganhos],
+    ['telas', blocos.length > 0],
+    ['faz', caso.funcionalidades],
+    ['participacao', caso.participacao],
+    ['tecnico', caso.arquitetura],
+    ['decisoes', caso.decisoes],
+    ['evidencias', caso.evidencias],
+    ['situacao', caso.situacao],
+  ] as const
+)
+  .filter(([, conteudo]) => conteudo)
+  .map(([id]) => id);
+const tem = (id: (typeof secoes)[number]) => secoes.includes(id);
+---
+
+<Base idioma={idioma} pagina="caso" titulo={`${projeto.nome} · ${t.caso.estudoDeCaso}`} descricao={textos.resumo} caminho={rotaCaso(idioma, textos.slug)} caminhoOutro={rotaCaso(outro, projeto.textos[outro].slug)}>
+  <div class="abre">
+    <div class="wrap">
+      <p class="migalha"><a class="link" href={comBase(rotas[idioma].projetos)}>{t.caso.migalha}</a> <span aria-hidden="true">/</span> {projeto.nome}</p>
+      <div class:list={['abre__grade', { 'abre__grade--sem-imagem': !capa }]}>
+        <div>
+          <h1>{projeto.nome}</h1>
+          <p class="estado">{t.tipos[projeto.tipo]} · {t.estados[projeto.estado]}</p>
+          <p class="lede">{textos.resumo}</p>
+          <div class="acoes">
+            {projeto.site && <LinkExterno idioma={idioma} href={projeto.site} class="botao botao--primario">{t.acoes.aoVivo}</LinkExterno>}
+            {tem('tecnico') && <a class="botao botao--secundario" href="#tecnico">{t.caso.tecnicoBotao}</a>}
+            {projeto.repositorio && <LinkExterno idioma={idioma} href={projeto.repositorio}>{t.acoes.repositorio}</LinkExterno>}
+            {projeto.video && <LinkExterno idioma={idioma} href={projeto.video.url}>{projeto.video.rotulo[idioma]}</LinkExterno>}
+          </div>
+          {textos.aviso && <p class="nota">{textos.aviso}</p>}
+        </div>
+        {capa && <Figura idioma={idioma} imagem={capa} prioritaria class="tela--quadro" tamanhos="(min-width: 75em) 37rem, (min-width: 52em) 52vw, 92vw" />}
+      </div>
+      <Ficha linhas={ficha} class="ficha--colunas" />
+    </div>
+  </div>
+
+  <div class="wrap corpo">
+    <nav class="sumario" aria-label={t.caso.sumario}>
+      <p class="rotulo">{t.caso.sumario}</p>
+      <ol>{secoes.map((id) => <li><a href={`#${id}`}>{t.caso.nomes[id]}</a></li>)}</ol>
+    </nav>
+    <div class="blocos">
+      {tem('problema') && (
+        <section class="bloco" id="problema" aria-labelledby="problema-t"><h2 id="problema-t">{t.caso.nomes.problema}</h2><p>{caso.problema}</p></section>
+      )}
+      {tem('solucao') && (
+        <section class="bloco" id="solucao" aria-labelledby="solucao-t"><h2 id="solucao-t">{t.caso.nomes.solucao}</h2><p>{caso.solucao}</p></section>
+      )}
+      {tem('valor') && (
+        <section class="bloco" id="valor" aria-labelledby="valor-t">
+          <h2 id="valor-t">{t.caso.nomes.valor}</h2>
+          <ul class="marcada">{caso.ganhos!.map((g) => <li>{g}</li>)}</ul>
+        </section>
+      )}
+      {tem('telas') && (
+        <section class="bloco" id="telas" aria-labelledby="telas-t">
+          <h2 id="telas-t">{t.caso.nomes.telas}</h2>
+          {demonstracao && <p class="nota telas__aviso">{t.demonstracao.painel}</p>}
+          {caso.notaCapturas && <p class="nota">{caso.notaCapturas}</p>}
+          {blocos.map((g) => (
+            <div class:list={['grupo', { 'grupo--lado': g.imagens.length === 1 && !inteira(g.imagens[0]!) && !!g.texto }]}>
+              {(g.titulo || g.texto) && (
+                <div class="grupo__texto">
+                  {g.titulo && <h3>{g.titulo}</h3>}
+                  {g.texto && <p>{g.texto}</p>}
+                </div>
+              )}
+              <div class="galeria">
+                {g.imagens.map((imagem) => (
+                  <Figura idioma={idioma} imagem={imagem} curto class={larga(g.imagens, imagem) ? 'galeria__inteira' : undefined} tamanhos={larga(g.imagens, imagem) ? '(min-width: 75em) 52rem, 92vw' : '(min-width: 75em) 26rem, (min-width: 40em) 44vw, 92vw'} />
+                ))}
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
+      {tem('faz') && (
+        <section class="bloco" id="faz" aria-labelledby="faz-t">
+          <h2 id="faz-t">{t.caso.nomes.faz}</h2>
+          <div class="duas">
+            {caso.funcionalidades!.map((grupo) => (
+              <div>
+                <h3>{grupo.titulo}</h3>
+                <ul class="marcada">{grupo.itens.map((i) => <li>{i}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+      {tem('participacao') && (
+        <section class="bloco" id="participacao" aria-labelledby="participacao-t">
+          <h2 id="participacao-t">{t.caso.nomes.participacao}</h2>
+          <div class="prosa">{caso.participacao!.map((p) => <p>{p}</p>)}</div>
+        </section>
+      )}
+      {tem('tecnico') && (
+        <section class="bloco" id="tecnico" aria-labelledby="tecnico-t"><h2 id="tecnico-t">{t.caso.nomes.tecnico}</h2><Diagrama diagrama={caso.arquitetura!} /></section>
+      )}
+      {(['decisoes', 'evidencias'] as const).map((id) =>
+        tem(id) ? (
+          <section class="bloco" id={id} aria-labelledby={`${id}-t`}>
+            <h2 id={`${id}-t`}>{t.caso.nomes[id]}</h2>
+            <dl class="pares">
+              {caso[id]!.map((item) => (<div><dt>{item.titulo}</dt><dd>{item.texto}</dd></div>))}
+            </dl>
+          </section>
+        ) : null,
+      )}
+      {tem('situacao') && (
+        <section class="bloco" id="situacao" aria-labelledby="situacao-t">
+          <h2 id="situacao-t">{t.caso.nomes.situacao}</h2>
+          <ul class="marcada">{caso.situacao!.map((s) => <li>{s}</li>)}</ul>
+        </section>
+      )}
+      {textos.depoimento && (
+        <figure class="depoimento">
+          <p class="rotulo">{t.caso.depoimento}</p>
+          <blockquote>{textos.depoimento.texto}</blockquote>
+          <figcaption>{textos.depoimento.autor}</figcaption>
+        </figure>
+      )}
+    </div>
+  </div>
+
+  <Chamada titulo={t.caso.fim}>
+    <div class="acoes">
+      <a class="botao botao--primario" href={comBase(rotas[idioma].contato)}>{t.acoes.falar}</a>
+      {haOutros && <a class="botao botao--secundario" href={comBase(rotas[idioma].projetos)}>{t.acoes.todos}</a>}
+    </div>
+  </Chamada>
+</Base>
+
+<style>
+  .abre {
+    background: var(--surface-2);
+    padding-block: var(--s6) var(--s7);
+  }
+  .migalha {
+    font-size: 0.9375rem;
+    margin-bottom: var(--s3);
+  }
+  .abre__grade {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: var(--s7);
+    align-items: center;
+    margin-bottom: var(--s6);
+  }
+  .abre__grade--sem-imagem {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (max-width: 52em) {
+    .abre__grade {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s5);
+    }
+  }
+  .abre .estado {
+    margin-top: var(--s3);
+  }
+  .abre .lede,
+  .abre .nota {
+    margin-top: var(--s3);
+    color: var(--text);
+  }
+  .abre :global(.tela figcaption),
+  .abre :global(.ficha dt) {
+    color: var(--text);
+  }
+  .abre :global(.ficha) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    column-gap: var(--s6);
+  }
+  .abre :global(.ficha > div) {
+    border-bottom-color: var(--line-strong);
+  }
+
+  .corpo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s6);
+    padding-block: var(--secao);
+  }
+  .sumario a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    color: var(--text);
+  }
+  @media (min-width: 62em) {
+    .corpo {
+      grid-template-columns: 13rem minmax(0, 1fr);
+      gap: var(--s8);
+    }
+    .sumario {
+      position: sticky;
+      top: var(--s5);
+      align-self: start;
+    }
+  }
+  @media (max-width: 61.99em) {
+    .sumario ol {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: var(--s4);
+    }
+    .sumario a {
+      min-height: 2.75rem;
+    }
+  }
+  .blocos {
+    min-width: 0;
+  }
+  .bloco + .bloco {
+    margin-top: var(--s8);
+  }
+  .bloco h2 {
+    font-size: 1.625rem;
+    margin-bottom: var(--s4);
+    padding-top: var(--s3);
+    border-top: 2px solid var(--text);
+  }
+  .bloco h3 {
+    margin-bottom: var(--s3);
+  }
+  .bloco > p {
+    max-width: 68ch;
+  }
+  .duas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+    gap: var(--s7);
+    align-items: start;
+  }
+  .galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    gap: var(--s5);
+    align-items: start;
+  }
+  .galeria :global(.galeria__inteira) {
+    grid-column: 1 / -1;
+  }
+  .grupo {
+    margin-top: var(--s6);
+  }
+  .grupo h3 {
+    margin-bottom: var(--s2);
+  }
+  .grupo > p {
+    max-width: 68ch;
+    margin-bottom: var(--s4);
+  }
+  .telas__aviso {
+    margin-bottom: var(--s2);
+  }
+  /* Grupo com uma única captura estreita: no computador o texto fica ao lado, sem deixar meia linha vazia. */
+  @media (min-width: 60em) {
+    .grupo--lado {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+      gap: var(--s5);
+      align-items: start;
+    }
+    .grupo--lado .grupo__texto > p {
+      margin-bottom: 0;
+    }
+  }
+  .pares > div {
+    padding-block: var(--s4);
+    border-top: 1px solid var(--line);
+  }
+  .pares dt {
+    font-weight: 700;
+    margin-bottom: var(--s1);
+  }
+  .pares dd {
+    max-width: 68ch;
+  }
+  .depoimento {
+    margin-top: var(--s8);
+    padding-left: var(--s5);
+    border-left: 4px solid var(--accent);
+  }
+</style>

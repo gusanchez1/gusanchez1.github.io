@@ -1,0 +1,13 @@
+---
+import { listarProjetos } from '../../lib/projetos.ts';
+import Caso from '../../views/Caso.astro';
+
+export async function getStaticPaths() {
+  const projetos = await listarProjetos();
+  return projetos.filter((projeto) => projeto.textos.pt.caso).map((projeto) => ({ params: { slug: projeto.textos.pt.slug }, props: { projeto } }));
+}
+
+const { projeto } = Astro.props;
+---
+
+<Caso idioma="pt" projeto={projeto} />

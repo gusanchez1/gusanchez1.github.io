@@ -1,0 +1,113 @@
+---
+import { dicionarios } from '../i18n/index.ts';
+import { rotaCaso, type Idioma } from '../i18n/rotas.ts';
+import { temTelas, type Projeto } from '../lib/projetos.ts';
+import { comBase } from '../lib/url.ts';
+
+interface Props {
+  idioma: Idioma;
+  projetos: Projeto[];
+}
+const { idioma, projetos } = Astro.props;
+const k = dicionarios[idioma].tecnologias;
+// Uma competência só vira link quando o projeto dela está publicado e tem estudo de caso.
+// Um projeto sem capturas não tem a seção de telas, e então o item também não vira link.
+const destino = (id: string, ancora: string) => {
+  const projeto = projetos.find((p) => p.id === id);
+  const textos = projeto?.textos[idioma];
+  if (!textos?.caso || (ancora === 'telas' && !temTelas(projeto!, idioma))) return null;
+  return `${comBase(rotaCaso(idioma, textos.slug))}#${ancora}`;
+};
+---
+
+<div class="tec">
+  <div>
+    <h3>{k.titulo}</h3>
+    <dl class="ficha ficha--tec">
+      {
+        k.grupos.map(([grupo, itens]) => (
+          <div>
+            <dt>{grupo}</dt>
+            <dd><ul class="nomes">{itens.map((i) => <li>{i}</li>)}</ul></dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="nota">{k.aprofundando}</p>
+  </div>
+  <div>
+    <h3>{k.aplicadasTitulo}</h3>
+    <ul class="aplicadas">
+      {
+        k.aplicadas.map(([nome, id, ancora]) => {
+          const href = destino(id, ancora);
+          return <li>{href ? <a href={href}>{nome}</a> : <span>{nome}</span>}</li>;
+        })
+      }
+    </ul>
+    <p class="nota">{k.aplicadasNota}</p>
+  </div>
+</div>
+
+<style>
+  .tec {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+    gap: var(--s7);
+    align-items: start;
+  }
+  h3 {
+    margin-bottom: var(--s3);
+  }
+  .nota {
+    margin-top: var(--s3);
+  }
+  .ficha--tec > div {
+    grid-template-columns: minmax(7rem, 10rem) minmax(0, 1fr);
+  }
+  @media (max-width: 30em) {
+    .ficha--tec > div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s1);
+    }
+  }
+  .nomes {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--s2);
+  }
+  .nomes li:not(:last-child)::after {
+    content: '·';
+    padding-left: var(--s2);
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .aplicadas {
+    display: grid;
+    /* No máximo duas colunas; vira uma quando o texto ampliado não cabe em duas. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9.5rem, 40%)), 1fr));
+    column-gap: var(--s5);
+    overflow-wrap: anywhere;
+    border-top: 2px solid var(--text);
+  }
+  .aplicadas li {
+    border-bottom: 1px solid var(--line);
+  }
+  .aplicadas a,
+  .aplicadas span {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-block: var(--s1);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .aplicadas a {
+    color: var(--text);
+    text-decoration-color: var(--line-strong);
+  }
+  .aplicadas a:hover {
+    color: var(--accent-text);
+    text-decoration-color: currentColor;
+  }
+</style>

@@ -1,0 +1,93 @@
+---
+import type { Projeto } from '../lib/projetos.ts';
+
+type Arquitetura = NonNullable<NonNullable<Projeto['textos']['pt']['caso']>['arquitetura']>;
+interface Props {
+  diagrama: Arquitetura;
+}
+const { diagrama: d } = Astro.props;
+---
+
+<figure class="diagrama">
+  <div class="grupo">
+    <p class="rotulo">{d.cliente} · {d.aplicacao}</p>
+    <ul class="grupo__nos">
+      {d.nos.map((no) => (<li class="no"><strong>{no.nome}</strong><span class="no__tec">{no.tec}</span><span>{no.desc}</span></li>))}
+    </ul>
+  </div>
+  <p class="fluxo"><span aria-hidden="true">↓</span> {d.chamada}</p>
+  <div class="grupo grupo--api">
+    <p class="grupo__nome"><strong>{d.api.nome}</strong> · {d.api.tec}</p>
+    <ul class="grupo__nos">
+      {d.api.itens.map((item) => (<li class="no"><strong>{item.titulo}</strong><span>{item.texto}</span></li>))}
+    </ul>
+  </div>
+  <p class="fluxo"><span aria-hidden="true">↓</span> {d.acesso}</p>
+  <div class="no no--banco"><strong>{d.banco.nome}</strong><span>{d.banco.desc}</span></div>
+  <figcaption><span class="sr-only">{d.rotulo} </span>{d.nota}</figcaption>
+</figure>
+
+<style>
+  .diagrama {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s2);
+  }
+  .grupo {
+    padding: var(--s4);
+    border: 1.5px dashed var(--line-strong);
+    border-radius: var(--r3);
+  }
+  .grupo--api {
+    border-style: solid;
+    background: var(--surface-2);
+  }
+  .rotulo,
+  .grupo__nome {
+    margin-bottom: var(--s3);
+  }
+  .grupo__nome {
+    font-size: 1.0625rem;
+  }
+  .grupo__nos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+    gap: var(--s3);
+  }
+  .no {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s1);
+    min-width: 0;
+    padding: var(--s3) var(--s4);
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r2);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  .no strong {
+    font-size: 1rem;
+  }
+  .no__tec {
+    font-weight: 600;
+    color: var(--accent-text);
+  }
+  .no--banco {
+    border-width: 2px;
+  }
+  .fluxo {
+    text-align: center;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .fluxo span {
+    font-size: 1.25rem;
+  }
+  figcaption {
+    margin-top: var(--s2);
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+interface Props {
+  id?: string;
+  titulo: string;
+  texto?: string;
+}
+const { id, titulo, texto } = Astro.props;
+const idTitulo = `${id ?? 'chamada'}-t`;
+---
+
+<section class="secao chamada" id={id} aria-labelledby={idTitulo}>
+  <div class="wrap chamada__grade">
+    <div>
+      <h2 id={idTitulo} class="chamada__titulo">{titulo}</h2>
+      {texto && <p>{texto}</p>}
+    </div>
+    <div><slot /></div>
+  </div>
+</section>
+
+<style is:global>
+  .chamada {
+    background: var(--surface-2);
+  }
+  .chamada p {
+    color: var(--text);
+  }
+  .chamada__titulo {
+    font-size: clamp(1.875rem, 1.3rem + 2.4vw, 3rem);
+    margin-bottom: var(--s3);
+    max-width: 16em;
+  }
+  .chamada__grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+    gap: var(--s5) var(--s7);
+    align-items: center;
+  }
+  .chamada__grade .acoes {
+    margin-top: 0;
+  }
+  .chamada .botao--secundario:hover {
+    color: var(--text);
+    border-color: var(--text);
+  }
+</style>

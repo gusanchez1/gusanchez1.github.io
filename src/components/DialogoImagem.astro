@@ -1,0 +1,73 @@
+---
+import { dicionarios } from '../i18n/index.ts';
+import type { Idioma } from '../i18n/rotas.ts';
+import Icone from './Icone.astro';
+
+interface Props {
+  idioma: Idioma;
+}
+const t = dicionarios[Astro.props.idioma];
+---
+
+<dialog class="zoom" data-zoom aria-label={t.imagemAmpliada}>
+  <form method="dialog"><button type="submit" class="icone" aria-label={t.fecharImagem}><Icone nome="fechar" /></button></form>
+  <div class="zoom__area" data-zoom-area tabindex="0" role="group" aria-label={t.imagemAmpliada}></div>
+  <p data-zoom-legenda></p>
+</dialog>
+
+<script>
+  import '../scripts/imagem.ts';
+</script>
+
+<style is:global>
+  .zoom {
+    width: min(96vw, 100rem);
+    max-width: 96vw;
+    padding: var(--s3);
+    margin: auto;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r3);
+    background: var(--surface);
+    color: var(--text);
+  }
+  .zoom::backdrop {
+    background: rgb(0 0 0 / 0.75);
+  }
+  .zoom form {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .zoom img {
+    width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+  }
+  .zoom p {
+    font-size: 0.875rem;
+    color: var(--muted);
+    padding-top: var(--s2);
+  }
+  /* Captura de celular: largura de aparelho, rolando na vertical */
+  .zoom--retrato {
+    width: min(96vw, 28rem);
+  }
+  .zoom--retrato .zoom__area {
+    overflow: auto;
+    max-height: 78vh;
+  }
+  .zoom--retrato img {
+    max-height: none;
+  }
+  /* Em tela estreita, ampliar precisa de fato ampliar: a imagem passa a rolar de lado */
+  @media (max-width: 40em) {
+    .zoom__area {
+      overflow: auto;
+      max-height: 75vh;
+    }
+    .zoom:not(.zoom--retrato) img {
+      width: 250%;
+      max-width: none;
+      max-height: none;
+    }
+  }
+</style>

@@ -1,0 +1,30 @@
+[
+  {
+    "sha256": "8784da3a49ee8e9d3cc108cec6e89fe5e66a5e3ef3d5572f33c239b913f76852",
+    "motivo": "captura provisória do Nardelli (inicio)"
+  },
+  {
+    "sha256": "7d577ba3987949153bb05350503465c42696673df7fe7af98390c6c160a853b8",
+    "motivo": "captura provisória do Nardelli (agendamento)"
+  },
+  {
+    "sha256": "4c1bb0fd4188a5fe8911a2399b06b96509f7be9b262f9b9de83474b650d2809a",
+    "motivo": "captura provisória do Nardelli (painel-agenda)"
+  },
+  {
+    "sha256": "101e925419c92a355874498cb10077cafca8a30db5ccb57925f3e66a19ce2ba4",
+    "motivo": "captura provisória do Nardelli (painel-inicio)"
+  },
+  {
+    "sha256": "749dcb4568dd3ffb9441fb64581fa35c1ab9696fcf9f96235e723ab59de6ed76",
+    "motivo": "captura provisória do Nardelli (celular)"
+  },
+  {
+    "sha256": "27ded98e3a517c4d92fac50192a8ba50408291cef244f1a03af491d2c1ccd702",
+    "motivo": "currículo PT com informações desatualizadas"
+  },
+  {
+    "sha256": "44dd28ee0009f7c9b0b7d58dc13eca775f2510b04e0a7d17f7b401b65858632f",
+    "motivo": "currículo EN com informações desatualizadas"
+  }
+]

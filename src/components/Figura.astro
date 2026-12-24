@@ -1,0 +1,182 @@
+---
+import type { ImageMetadata } from 'astro';
+import { dicionarios } from '../i18n/index.ts';
+import type { Idioma } from '../i18n/rotas.ts';
+import { conjunto } from '../lib/imagens.ts';
+import type { Imagem } from '../lib/projetos.ts';
+
+interface Props {
+  idioma: Idioma;
+  imagem: Imagem;
+  tamanhos: string;
+  /** Imagem principal visível na abertura: carrega primeiro. */
+  prioritaria?: boolean;
+  /** `curto`: só a legenda, sem o aviso completo de demonstração (a seção já o mostra). */
+  curto?: boolean;
+  class?: string;
+}
+const { idioma, imagem, tamanhos, prioritaria = false, curto = false, class: classe, ...resto } = Astro.props;
+const t = dicionarios[idioma];
+const { desktop, mobile } = imagem;
+// Celular em pé. A outra variante recebe um ponto transparente, e assim não baixa nada à toa.
+const ESTREITA = '(max-width: 40em) and (orientation: portrait)';
+const VAZIO = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const aviso = imagem.demonstracao ? (curto ? t.demonstracaoCurta : t.demonstracao[imagem.demonstracao]) : '';
+
+const versoes = [
+  { nome: 'larga', dados: desktop, legenda: desktop.legenda[idioma], outra: ESTREITA, larguras: tamanhos },
+  ...(mobile ? [{ nome: 'estreita', dados: mobile, legenda: (mobile.legenda ?? desktop.legenda)[idioma], outra: `not all and ${ESTREITA}`, larguras: '(min-width: 24em) 21rem, 92vw' }] : []),
+].map((v) => {
+  const c = conjunto(v.dados.fontes as ImageMetadata[], v.nome === 'larga' ? 960 : 780);
+  const completa = (v.dados.completa as ImageMetadata | undefined) ?? null;
+  return { ...v, c, zoom: completa?.src ?? c.maior, retrato: (completa ? completa.height > completa.width : c.height > c.width) };
+});
+---
+
+<figure class:list={['tela', { 'tela--com-celular': mobile }, classe]} {...resto}>
+  {
+    versoes.map((v) => (
+      <a
+        class:list={['tela__ampliar', mobile && `tela__ampliar--${v.nome}`, { 'tela__ampliar--retrato': v.retrato }]}
+        href={v.zoom}
+        data-ampliar
+        data-retrato={v.retrato ? '' : undefined}
+        data-legenda={[v.legenda, aviso].filter(Boolean).join(' ')}
+      >
+        <picture>
+          {mobile && <source media={v.outra} srcset={VAZIO} />}
+          <img
+            src={v.c.src}
+            srcset={v.c.srcset}
+            sizes={v.larguras}
+            width={v.c.width}
+            height={v.c.height}
+            alt={v.dados.alt[idioma]}
+            loading={prioritaria ? 'eager' : 'lazy'}
+            fetchpriority={prioritaria ? 'high' : undefined}
+            decoding="async"
+          />
+        </picture>
+        <span class="sr-only">{t.ampliar}</span>
+      </a>
+    ))
+  }
+  <figcaption>
+    {versoes.map((v) => <span class={mobile ? `tela__legenda--${v.nome}` : undefined}>{v.legenda}</span>)}
+    {aviso && <span class="tela__aviso">{aviso}</span>}
+  {
+    imagem.detalhes && (
+      <div class="tela__detalhes so-js">
+        <span>{t.telasSeparadas}</span>
+        <ul>
+          {imagem.detalhes.map((d) => {
+            const arquivo = d.arquivo as ImageMetadata;
+            return (
+              <li>
+                <a class="link" href={arquivo.src} data-ampliar data-retrato="" data-alt={d.alt[idioma]} data-legenda={[d.rotulo[idioma], imagem.demonstracao && t.demonstracaoCurta].filter(Boolean).join('. ')}>
+                  {d.rotulo[idioma]}<span class="sr-only">: {t.ampliar}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    )
+  }
+  {
+    imagem.detalhes && (
+      <noscript>
+        <ul class="tela__detalhes">
+          {imagem.detalhes.map((d) => (<li><a class="link" href={(d.arquivo as ImageMetadata).src}>{d.rotulo[idioma]}</a></li>))}
+        </ul>
+      </noscript>
+    )
+  }
+  </figcaption>
+</figure>
+
+<style is:global>
+  .tela {
+    min-width: 0;
+  }
+  .tela__ampliar {
+    display: block;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r3);
+    overflow: hidden;
+    background: #0e0d0b;
+  }
+  .tela__ampliar picture {
+    display: block;
+    height: 100%;
+  }
+  .tela__ampliar img {
+    width: 100%;
+  }
+  .tela figcaption {
+    margin-top: var(--s2);
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .tela__aviso {
+    display: block;
+    margin-top: var(--s1);
+    padding-left: var(--s2);
+    border-left: 3px solid var(--accent);
+  }
+  .tela__detalhes,
+  .tela__detalhes ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--s4);
+    font-size: 0.9375rem;
+  }
+  .tela__detalhes {
+    margin-top: var(--s2);
+  }
+  .tela__detalhes a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  /* Quadro fixo (8:5 no computador, 4:5 no celular) para as abas não mudarem a altura da página */
+  .tela--quadro .tela__ampliar {
+    aspect-ratio: 8 / 5;
+  }
+  .tela--quadro img {
+    height: 100%;
+    object-fit: contain;
+  }
+  .tela__legenda--estreita,
+  .tela__ampliar--estreita {
+    display: none;
+  }
+  /* Captura de celular mostrada em tela larga: não esticar além da largura de um aparelho */
+  .tela:not(.tela--com-celular) > .tela__ampliar--retrato,
+  .tela:not(.tela--com-celular) > .tela__ampliar--retrato ~ figcaption {
+    max-width: 18rem;
+    margin-inline: auto;
+  }
+  @media (max-width: 40em) and (orientation: portrait) {
+    .tela__ampliar--larga,
+    .tela__legenda--larga {
+      display: none;
+    }
+    .tela__ampliar--estreita {
+      display: block;
+      width: min(100%, 21rem);
+      margin-inline: auto;
+    }
+    .tela__legenda--estreita {
+      display: inline;
+    }
+    .tela--quadro .tela__ampliar--estreita {
+      aspect-ratio: 4 / 5;
+    }
+    .tela--com-celular figcaption {
+      max-width: 21rem;
+      margin-inline: auto;
+    }
+  }
+</style>

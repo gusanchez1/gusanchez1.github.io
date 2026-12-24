@@ -1,0 +1,776 @@
+{
+  "publicado": true,
+  "ordem": 1,
+  "destaque": true,
+  "nome": "Nardelli Barber",
+  "tipo": "cliente",
+  "estado": "em-producao",
+  "tecnologias": [
+    "React",
+    "Vite",
+    "Tailwind CSS",
+    "Node.js",
+    "Express",
+    "MongoDB"
+  ],
+  "site": "https://nardellibarber.onrender.com/",
+  "imagens": [
+    {
+      "id": "site",
+      "aba": {
+        "pt": "Site",
+        "en": "Website"
+      },
+      "demonstracao": "site",
+      "desktop": {
+        "fontes": [
+          "../../assets/img/nardelli/vitrine-1-site-desktop-640w.webp",
+          "../../assets/img/nardelli/vitrine-1-site-desktop-960w.webp",
+          "../../assets/img/nardelli/vitrine-1-site-desktop-1600w.webp"
+        ],
+        "alt": {
+          "pt": "Página inicial do site no computador, em fundo escuro: boas-vindas e botões “Agendar horário” e “Falar com o Daniel” à esquerda, avisos de expediente especial abaixo e o logotipo à direita",
+          "en": "Website home page on a desktop, in Portuguese, on a dark background: welcome headline with booking and contact buttons on the left, special opening hours notices below, and the logo on the right"
+        },
+        "legenda": {
+          "pt": "Site: a página inicial leva direto ao agendamento e avisa os expedientes especiais.",
+          "en": "Website: the home page leads straight to booking and announces special opening hours."
+        }
+      },
+      "mobile": {
+        "fontes": [
+          "../../assets/img/nardelli/vitrine-1-site-mobile-390w.webp",
+          "../../assets/img/nardelli/vitrine-1-site-mobile-780w.webp",
+          "../../assets/img/nardelli/vitrine-1-site-mobile-1170w.webp"
+        ],
+        "alt": {
+          "pt": "Página inicial do site no celular, em fundo escuro: logotipo acima do título de boas-vindas, botões “Agendar horário” e “Falar com o Daniel” e o começo do aviso de expediente especial",
+          "en": "Website home page on a phone, in Portuguese, on a dark background: logo above the welcome headline, booking and contact buttons, and the start of a special opening hours notice"
+        }
+      }
+    },
+    {
+      "id": "agendamento",
+      "aba": {
+        "pt": "Agendamento",
+        "en": "Booking"
+      },
+      "demonstracao": "agendamento",
+      "desktop": {
+        "fontes": [
+          "../../assets/img/nardelli/vitrine-2-agendamento-desktop-640w.webp",
+          "../../assets/img/nardelli/vitrine-2-agendamento-desktop-960w.webp",
+          "../../assets/img/nardelli/vitrine-2-agendamento-desktop-1600w.webp"
+        ],
+        "alt": {
+          "pt": "Segunda etapa do agendamento no computador: calendário de dezembro, horários livres de manhã, tarde e noite e resumo com serviço, data, duração e total",
+          "en": "Second booking step on a desktop, in Portuguese: December calendar, open time slots for morning, afternoon, and evening, and a summary with service, date, duration, and total"
+        },
+        "legenda": {
+          "pt": "Agendamento: só aparecem os horários em que o serviço escolhido cabe.",
+          "en": "Booking: only the times that fit the chosen service are offered."
+        }
+      },
+      "mobile": {
+        "fontes": [
+          "../../assets/img/nardelli/m05-agendar-data-recorte-390w.webp",
+          "../../assets/img/nardelli/m05-agendar-data-recorte-780w.webp",
+          "../../assets/img/nardelli/m05-agendar-data-recorte-1170w.webp"
+        ],
+        "completa": "../../assets/img/nardelli/m05-agendar-data-780w.webp",
+        "alt": {
+          "pt": "Agendamento no celular, etapa 2 de 3: título “Escolha a data e o horário” e calendário de dezembro com o dia 16 selecionado e os dias de expediente especial marcados",
+          "en": "Booking on a phone, step 2 of 3, in Portuguese: a heading asking to choose date and time, and a December calendar with the 16th selected and special-hours days marked"
+        },
+        "legenda": {
+          "pt": "Agendamento no celular: a etapa de data, com o calendário.",
+          "en": "Booking on a phone: the date step, with the calendar."
+        }
+      }
+    },
+    {
+      "id": "painel",
+      "aba": {
+        "pt": "Painel",
+        "en": "Dashboard"
+      },
+      "demonstracao": "painel",
+      "desktop": {
+        "fontes": [
+          "../../assets/img/nardelli/vitrine-3-painel-desktop-640w.webp",
+          "../../assets/img/nardelli/vitrine-3-painel-desktop-960w.webp",
+          "../../assets/img/nardelli/vitrine-3-painel-desktop-1600w.webp"
+        ],
+        "alt": {
+          "pt": "Agenda semanal do painel, de segunda a domingo, com atendimentos coloridos por situação, pausa de almoço e dias fechados",
+          "en": "Weekly schedule in the admin dashboard, Monday to Sunday, with appointments color-coded by status, lunch breaks, and closed days"
+        },
+        "legenda": {
+          "pt": "Painel: a agenda da semana, com almoço, dias fechados, horários fixos e encaixes.",
+          "en": "Dashboard: the weekly schedule, with lunch breaks, closed days, recurring appointments, and intentional overlaps."
+        }
+      },
+      "mobile": {
+        "fontes": [
+          "../../assets/img/nardelli/vitrine-3-painel-mobile-390w.webp",
+          "../../assets/img/nardelli/vitrine-3-painel-mobile-780w.webp",
+          "../../assets/img/nardelli/vitrine-3-painel-mobile-1170w.webp"
+        ],
+        "alt": {
+          "pt": "Agenda do dia no painel, no celular: quinta-feira, 10/12, com os atendimentos das 9h ao começo da tarde e a pausa de almoço",
+          "en": "Day view of the admin schedule on a phone: Thursday, December 10, with appointments from 9 a.m. into the early afternoon and the lunch break"
+        },
+        "legenda": {
+          "pt": "Painel no celular: a agenda do dia.",
+          "en": "Dashboard on a phone: the day view."
+        }
+      }
+    },
+    {
+      "id": "celular",
+      "aba": {
+        "pt": "Celular",
+        "en": "Mobile"
+      },
+      "demonstracao": "painel",
+      "desktop": {
+        "fontes": [
+          "../../assets/img/nardelli/vitrine-4-celular-desktop-640w.webp",
+          "../../assets/img/nardelli/vitrine-4-celular-desktop-960w.webp",
+          "../../assets/img/nardelli/vitrine-4-celular-desktop-1600w.webp"
+        ],
+        "alt": {
+          "pt": "Três telas de celular lado a lado: página inicial do site, calendário do agendamento e agenda do dia no painel",
+          "en": "Three phone screens side by side: website home page, booking calendar, and the day view of the admin schedule"
+        },
+        "legenda": {
+          "pt": "No celular: o mesmo sistema para quem agenda e para quem administra.",
+          "en": "On a phone: one system for the client who books and the barber who runs it."
+        }
+      },
+      "mobile": {
+        "fontes": [
+          "../../assets/img/nardelli/vitrine-4-celular-mobile-390w.webp",
+          "../../assets/img/nardelli/vitrine-4-celular-mobile-780w.webp",
+          "../../assets/img/nardelli/vitrine-4-celular-mobile-1170w.webp"
+        ],
+        "alt": {
+          "pt": "Duas telas de celular lado a lado: calendário do agendamento e agenda do dia no painel",
+          "en": "Two phone screens side by side: booking calendar and the day view of the admin schedule"
+        }
+      },
+      "detalhes": [
+        {
+          "rotulo": {
+            "pt": "Site",
+            "en": "Website"
+          },
+          "arquivo": "../../assets/img/nardelli/m01-home-780w.webp",
+          "alt": {
+            "pt": "Página inicial do site no celular: logotipo, boas-vindas, botões, avisos de expediente especial e texto de apresentação",
+            "en": "Website home page on a phone, in Portuguese: logo, welcome headline, buttons, special opening hours notices, and introduction"
+          }
+        },
+        {
+          "rotulo": {
+            "pt": "Agendamento",
+            "en": "Booking"
+          },
+          "arquivo": "../../assets/img/nardelli/m05-agendar-data-780w.webp",
+          "alt": {
+            "pt": "Etapa de data do agendamento no celular: calendário de dezembro, avisos de horários e preços especiais, total e botão “Continuar”",
+            "en": "Date step of the booking flow on a phone, in Portuguese: December calendar, special hours and pricing notices, total, and continue button"
+          }
+        },
+        {
+          "rotulo": {
+            "pt": "Agenda do dia",
+            "en": "Day view"
+          },
+          "arquivo": "../../assets/img/nardelli/caso-13-celular-agenda-780w.webp",
+          "alt": {
+            "pt": "Agenda do dia no celular, das 9h às 19h, com os atendimentos e a pausa de almoço",
+            "en": "Day view of the schedule on a phone, 9 a.m. to 7 p.m., with appointments and the lunch break"
+          }
+        }
+      ]
+    },
+    {
+      "id": "capa",
+      "capa": true,
+      "demonstracao": "site",
+      "desktop": {
+        "fontes": [
+          "../../assets/img/nardelli/caso-01-site-640w.webp",
+          "../../assets/img/nardelli/caso-01-site-960w.webp",
+          "../../assets/img/nardelli/caso-01-site-1600w.webp"
+        ],
+        "alt": {
+          "pt": "Primeira tela do site no computador, com o título de boas-vindas, os botões para agendar e conversar e o logotipo",
+          "en": "First screen of the website on a desktop, in Portuguese, with the welcome headline, booking and contact buttons, and the logo"
+        },
+        "legenda": {
+          "pt": "Site próprio, com a identidade da barbearia.",
+          "en": "A dedicated website carrying the barbershop’s identity."
+        }
+      },
+      "mobile": {
+        "fontes": [
+          "../../assets/img/nardelli/vitrine-1-site-mobile-390w.webp",
+          "../../assets/img/nardelli/vitrine-1-site-mobile-780w.webp",
+          "../../assets/img/nardelli/vitrine-1-site-mobile-1170w.webp"
+        ],
+        "alt": {
+          "pt": "Página inicial do site no celular, em fundo escuro: logotipo acima do título de boas-vindas, botões “Agendar horário” e “Falar com o Daniel” e o começo do aviso de expediente especial",
+          "en": "Website home page on a phone, in Portuguese, on a dark background: logo above the welcome headline, booking and contact buttons, and the start of a special opening hours notice"
+        }
+      }
+    },
+    {
+      "id": "agendamento-especial",
+      "grupo": "cliente",
+      "demonstracao": "agendamento",
+      "desktop": {
+        "fontes": [
+          "../../assets/img/nardelli/caso-02-agendamento-preco-especial-640w.webp",
+          "../../assets/img/nardelli/caso-02-agendamento-preco-especial-960w.webp",
+          "../../assets/img/nardelli/caso-02-agendamento-preco-especial-1600w.webp"
+        ],
+        "alt": {
+          "pt": "Agendamento para 22 de dezembro com aviso de preço de fim de ano, expediente estendido, horários livres e total atualizado",
+          "en": "Booking for December 22, in Portuguese, with a seasonal pricing notice, extended hours, open time slots, and the updated total"
+        },
+        "legenda": {
+          "pt": "Numa data com tabela especial, o preço e o expediente mudam antes da confirmação.",
+          "en": "On a date with special pricing, price and opening hours change before the client confirms."
+        }
+      }
+    },
+    {
+      "id": "minha-reserva",
+      "grupo": "cliente",
+      "demonstracao": "agendamento",
+      "desktop": {
+        "fontes": [
+          "../../assets/img/nardelli/caso-03-cliente-gerencia-640w.webp",
+          "../../assets/img/nardelli/caso-03-cliente-gerencia-960w.webp",
+          "../../assets/img/nardelli/caso-03-cliente-gerencia-1600w.webp"
+        ],
+        "alt": {
+          "pt": "Página “Seu horário”, com os dados da reserva e botões para cancelar, remarcar com o Daniel e adicionar à agenda",
+          "en": "The “your booking” page, in Portuguese, with booking details and buttons to cancel, reschedule with Daniel, and add to a calendar"
+        },
+        "legenda": {
+          "pt": "O cliente consulta e cancela o próprio horário, dentro do prazo definido.",
+          "en": "Clients can check and cancel their own booking within the allowed notice period."
+        }
+      }
+    },
+    {
+      "id": "semana",
+      "grupo": "operacao",
+      "demonstracao": "painel",
+      "desktop": {
+        "fontes": [
+          "../../assets/img/nardelli/caso-05-agenda-semana-640w.webp",
+          "../../assets/img/nardelli/caso-05-agenda-semana-960w.webp",
+          "../../assets/img/nardelli/caso-05-agenda-semana-1600w.webp"
+        ],
+        "alt": {
+          "pt": "Agenda semanal completa, com atendimentos, pausa de almoço, um compromisso bloqueado na sexta e um encaixe no sábado",
+          "en": "Full weekly schedule with appointments, lunch breaks, a blocked personal appointment on Friday, and an intentional overlap on Saturday"
+        },
+        "legenda": {
+          "pt": "A semana completa, do primeiro ao último horário.",
+          "en": "The full week, from the first time slot to the last."
+        }
+      }
+    },
+    {
+      "id": "bloqueio",
+      "grupo": "operacao",
+      "demonstracao": "painel",
+      "desktop": {
+        "fontes": [
+          "../../assets/img/nardelli/caso-07-bloqueio-rapido-640w.webp",
+          "../../assets/img/nardelli/caso-07-bloqueio-rapido-960w.webp",
+          "../../assets/img/nardelli/caso-07-bloqueio-rapido-1600w.webp"
+        ],
+        "alt": {
+          "pt": "Janela de bloqueio de horário com o aviso de que três clientes já estão marcados no intervalo",
+          "en": "Block-time dialog warning that three clients are already booked in that period"
+        },
+        "legenda": {
+          "pt": "Ao bloquear um intervalo, o painel avisa quem já está marcado. Nada é cancelado sozinho.",
+          "en": "When a time range is blocked, the dashboard warns about existing bookings. Nothing is canceled automatically."
+        }
+      }
+    },
+    {
+      "id": "horarios-fixos",
+      "grupo": "regras",
+      "demonstracao": "painel",
+      "desktop": {
+        "fontes": [
+          "../../assets/img/nardelli/caso-08-horarios-fixos-640w.webp",
+          "../../assets/img/nardelli/caso-08-horarios-fixos-960w.webp",
+          "../../assets/img/nardelli/caso-08-horarios-fixos-1600w.webp"
+        ],
+        "alt": {
+          "pt": "Lista de horários fixos com frequência, serviço, próxima data e situação dos pacotes mensais",
+          "en": "List of recurring appointments with frequency, service, next date, and monthly package status"
+        },
+        "legenda": {
+          "pt": "Horários fixos semanais, quinzenais e mensais, com pacote e pagamento.",
+          "en": "Weekly, biweekly, and monthly recurring appointments, with packages and payment tracking."
+        }
+      }
+    },
+    {
+      "id": "expediente",
+      "grupo": "regras",
+      "demonstracao": "painel",
+      "desktop": {
+        "fontes": [
+          "../../assets/img/nardelli/caso-12-horario-especial-640w.webp",
+          "../../assets/img/nardelli/caso-12-horario-especial-960w.webp",
+          "../../assets/img/nardelli/caso-12-horario-especial-1600w.webp"
+        ],
+        "alt": {
+          "pt": "Janela de horário especial com a prévia do novo expediente e a lista de seis atendimentos que ficariam fora dele",
+          "en": "Special opening hours dialog previewing the new schedule and listing six appointments that would fall outside it"
+        },
+        "legenda": {
+          "pt": "Antes de salvar um expediente especial, o painel mostra quem seria afetado.",
+          "en": "Before special opening hours are saved, the dashboard shows who would be affected."
+        }
+      }
+    },
+    {
+      "id": "relatorios",
+      "grupo": "comercial",
+      "demonstracao": "painel",
+      "desktop": {
+        "fontes": [
+          "../../assets/img/nardelli/caso-10-relatorios-640w.webp",
+          "../../assets/img/nardelli/caso-10-relatorios-960w.webp",
+          "../../assets/img/nardelli/caso-10-relatorios-1600w.webp"
+        ],
+        "alt": {
+          "pt": "Relatório do mês com atendimentos, faturamento, clientes e horas trabalhadas, e barras dos serviços que mais faturam",
+          "en": "Monthly report with appointments, revenue, clients, and hours worked, plus bars for the top-earning services"
+        },
+        "legenda": {
+          "pt": "Atendimentos, faturamento e serviços por período, comparados com o anterior.",
+          "en": "Appointments, revenue, and services by period, compared with the previous one."
+        }
+      }
+    },
+    {
+      "id": "agenda-celular",
+      "grupo": "celular",
+      "demonstracao": "painel",
+      "desktop": {
+        "fontes": [
+          "../../assets/img/nardelli/caso-13-celular-agenda-390w.webp",
+          "../../assets/img/nardelli/caso-13-celular-agenda-780w.webp",
+          "../../assets/img/nardelli/caso-13-celular-agenda-1170w.webp"
+        ],
+        "alt": {
+          "pt": "Agenda do dia no celular, das 9h às 19h, numa única tela",
+          "en": "Day view of the schedule on a phone, 9 a.m. to 7 p.m., on a single screen"
+        },
+        "legenda": {
+          "pt": "No celular, o dia inteiro cabe numa tela.",
+          "en": "On a phone, the whole day fits on one screen."
+        }
+      }
+    }
+  ],
+  "textos": {
+    "pt": {
+      "slug": "nardelli-barber",
+      "resumo": "Site, agendamento online e painel de gestão para um barbeiro autônomo. Uma aplicação full stack em produção, usada no dia a dia do negócio.",
+      "chamada": "Site, agendamento online e painel de gestão para um barbeiro autônomo de São Paulo.",
+      "beneficios": [
+        "O cliente marca sozinho, só em horários em que o serviço cabe.",
+        "Agenda, clientes fixos, preços e faturamento em um só painel.",
+        "Substituiu uma plataforma de terceiros."
+      ],
+      "aviso": "É o sistema em uso real: por favor, não faça agendamentos de teste.",
+      "caso": {
+        "ficha": [
+          [
+            "Tipo",
+            "Trabalho freelance remunerado · aplicação web full stack"
+          ],
+          [
+            "Situação",
+            "Em produção"
+          ],
+          [
+            "Período",
+            "out. 2026 – atual, com manutenção contínua"
+          ],
+          [
+            "Meu papel",
+            "Requisitos, decisões de produto, validação e manutenção"
+          ],
+          [
+            "Uso de IA",
+            "Desenvolvimento assistido, com Claude Code"
+          ]
+        ],
+        "problema": "O Daniel atende dentro de uma barbearia, mas com agenda e preços próprios. Para marcar horários, dependia de um sistema de agendamento de terceiros.",
+        "solucao": "Um sistema próprio em três partes que conversam com a mesma base: o site apresenta o trabalho, o fluxo de agendamento calcula o que está livre e o painel controla a rotina.",
+        "ganhos": [
+          "O negócio deixou de depender da plataforma de terceiros.",
+          "O cliente agenda a qualquer hora e pode cancelar o próprio horário por um link, sem criar conta, dentro do prazo definido.",
+          "Almoço, folgas, horários fixos e preços de fim de ano passaram a ser aplicados pelo próprio sistema."
+        ],
+        "notaCapturas": "A interface do sistema é em português. Capturas de dezembro de 2026, feitas em um ambiente demonstrativo separado da produção.",
+        "funcionalidades": [
+          {
+            "titulo": "Experiência do cliente",
+            "itens": [
+              "Site com apresentação, serviços com preços, trabalhos e contato",
+              "Agendamento online em três passos, com serviços e adicionais",
+              "Só aparecem os horários em que o serviço escolhido cabe",
+              "Resumo da reserva antes de confirmar",
+              "Consulta e cancelamento do próprio horário por um link, sem login",
+              "Termos de uso e privacidade"
+            ]
+          },
+          {
+            "titulo": "Painel administrativo",
+            "itens": [
+              "Agenda diária, semanal, mensal e em lista, com encaixes",
+              "Gestão de agendamentos e bloqueio de horários, com aviso de quem já está marcado",
+              "Horários recorrentes e pacotes mensais",
+              "Expedientes especiais, com prévia de impacto das alterações",
+              "Serviços, preços especiais por período e limite de horários futuros por cliente",
+              "Clientes, lembretes com mensagem pronta e relatórios gerenciais",
+              "Aviso por e-mail a cada agendamento feito pelo site",
+              "Uso no computador e no celular"
+            ]
+          }
+        ],
+        "participacao": [
+          "Conduzi o levantamento de requisitos com o cliente, a definição das funcionalidades, a organização do desenvolvimento, a validação das regras de negócio, os testes manuais e a manutenção da aplicação. Participei das decisões técnicas e autorizei cada publicação.",
+          "O desenvolvimento foi assistido por IA, com o Claude Code implementando a maior parte do código e dos testes automatizados. Utilizei revisões cruzadas entre modelos, auditorias técnicas e validações manuais para identificar problemas e aprimorar a qualidade do sistema."
+        ],
+        "arquitetura": {
+          "rotulo": "Diagrama da arquitetura: o site público e o painel, ambos em React, chamam uma API REST em Node.js e Express, que aplica autenticação, validação e regras de negócio e grava no MongoDB.",
+          "cliente": "Navegador",
+          "aplicacao": "Uma única aplicação React",
+          "nos": [
+            {
+              "nome": "Site público",
+              "tec": "React",
+              "desc": "Apresentação e agendamento"
+            },
+            {
+              "nome": "Painel administrativo",
+              "tec": "React",
+              "desc": "Rotina do barbeiro, com login"
+            }
+          ],
+          "chamada": "HTTP e JSON",
+          "api": {
+            "nome": "API REST",
+            "tec": "Node.js + Express",
+            "itens": [
+              {
+                "titulo": "Autenticação",
+                "texto": "JWT nas rotas do painel"
+              },
+              {
+                "titulo": "Validação",
+                "texto": "Entradas conferidas com Zod"
+              },
+              {
+                "titulo": "Regras de negócio",
+                "texto": "Disponibilidade, preço e recorrência"
+              }
+            ]
+          },
+          "acesso": "Mongoose",
+          "banco": {
+            "nome": "MongoDB",
+            "desc": "Persistência, transações e índices únicos"
+          },
+          "nota": "Depois de confirmada, a reserva feita pelo site gera um aviso por e-mail."
+        },
+        "decisoes": [
+          {
+            "titulo": "Controle de concorrência nos agendamentos",
+            "texto": "Cada operação que ocupa ou move um horário roda em uma transação que, antes de confirmar, escreve em um mesmo documento de controle. Se duas concorrem, só uma confirma; a outra é desfeita e refeita do começo, já lendo a agenda atualizada. Um índice único é uma proteção adicional contra dois horários começando no mesmo instante; sozinho, ele não cobre sobreposições, e o encaixe feito pelo painel é uma exceção intencional."
+          },
+          {
+            "titulo": "Reenvio sem duplicar",
+            "texto": "Cada pedido leva uma chave, gravada na mesma transação da reserva. Se a conexão cai e o pedido é reenviado, o sistema devolve a reserva que já existe em vez de criar outra."
+          },
+          {
+            "titulo": "Entradas e regras conferidas no servidor",
+            "texto": "Os dados recebidos são validados antes de chegar às regras. Disponibilidade, duração e preço são calculados na API, não no navegador."
+          },
+          {
+            "titulo": "Datas, fuso e dinheiro",
+            "texto": "Datas de negócio no fuso de São Paulo, guardadas junto com o instante em UTC. Valores em centavos, com uma cópia do preço em cada agendamento para que mudanças na tabela não alterem o que já foi combinado."
+          },
+          {
+            "titulo": "Comportamento em falhas",
+            "texto": "Sem a proteção de transações ou em manutenção, a agenda para de aceitar reservas em vez de gravar sem garantia. Se não dá para saber se algo foi gravado, a mensagem pede para conferir a agenda. Um e-mail que falha não desfaz a reserva."
+          }
+        ],
+        "evidencias": [
+          {
+            "titulo": "Testes de concorrência e de falhas",
+            "texto": "Há testes que disparam 60 pedidos simultâneos e outros para reenvio, meia-noite, horários especiais e segurança, contra um MongoDB em memória."
+          },
+          {
+            "titulo": "Integração contínua",
+            "texto": "Testes do back-end e build do front-end automatizados no GitHub Actions."
+          },
+          {
+            "titulo": "Registro de dezembro",
+            "texto": "469 testes aprovados na verificação feita antes da publicação de 07/12/2026. É um registro daquela data, não uma execução atual."
+          },
+          {
+            "titulo": "Auditorias",
+            "texto": "Auditoria de segurança e de dependências documentada em dezembro de 2026."
+          },
+          {
+            "titulo": "Validação manual",
+            "texto": "Testes meus no computador e no iPhone antes de publicar. O ajuste publicado em 03/12/2026 também foi validado pelo cliente em produção."
+          }
+        ],
+        "situacao": [
+          "Em produção, com manutenção conforme a necessidade do cliente.",
+          "O painel permite encaixe, que sobrepõe horários de propósito.",
+          "Os lembretes por WhatsApp dependem de um clique no painel; não são automáticos.",
+          "O painel é de uso do barbeiro, por isso não há demonstração pública dele."
+        ],
+        "telas": [
+          {
+            "id": "cliente",
+            "titulo": "Experiência do cliente",
+            "texto": "O site, no topo desta página, leva ao agendamento. Depois de marcar, o cliente consulta ou cancela a própria reserva por um link."
+          },
+          {
+            "id": "operacao",
+            "titulo": "Gestão operacional",
+            "texto": "A agenda reúne a semana do barbeiro. Ao bloquear um intervalo, o painel avisa quem já está marcado. Os encaixes feitos por ele são intencionais."
+          },
+          {
+            "id": "regras",
+            "titulo": "Regras de negócio",
+            "texto": "Horários recorrentes, pacotes mensais e expedientes especiais, com a prévia do impacto antes de salvar. O sistema também aplica preços especiais em períodos configuráveis."
+          },
+          {
+            "id": "comercial",
+            "titulo": "Gestão comercial",
+            "texto": "Relatórios gerenciais por período. Os valores mostrados são do cenário demonstrativo."
+          },
+          {
+            "id": "celular",
+            "titulo": "Experiência no celular",
+            "texto": "A agenda do dia na mão, para consultar entre um atendimento e outro."
+          }
+        ]
+      }
+    },
+    "en": {
+      "slug": "nardelli-barber",
+      "resumo": "Website, online booking, and management dashboard for an independent barber. A full stack application in production, used in the day-to-day running of the business.",
+      "chamada": "Website, online booking, and management dashboard for an independent barber in São Paulo.",
+      "beneficios": [
+        "Clients book on their own, only at times where the service fits.",
+        "Schedule, regular clients, prices, and revenue in one dashboard.",
+        "It replaced a third-party platform."
+      ],
+      "aviso": "This is the live system (in Portuguese), so please don’t make test bookings.",
+      "caso": {
+        "ficha": [
+          [
+            "Type",
+            "Paid freelance work · full stack web application"
+          ],
+          [
+            "Status",
+            "In production"
+          ],
+          [
+            "Timeline",
+            "Oct 2026 – Present, with ongoing maintenance"
+          ],
+          [
+            "My role",
+            "Requirements, product decisions, validation, and maintenance"
+          ],
+          [
+            "AI use",
+            "AI-assisted development, with Claude Code"
+          ]
+        ],
+        "problema": "Daniel works inside a barbershop but keeps his own schedule and prices. To take bookings, he depended on a third-party booking service.",
+        "solucao": "A system of his own, in three parts sharing the same data: the website presents the work, the booking flow works out what is open, and the dashboard runs the daily routine.",
+        "ganhos": [
+          "The business no longer depends on the third-party platform.",
+          "Clients can book at any time and cancel their own appointment through a link, without an account, within the allowed notice period.",
+          "Lunch breaks, days off, recurring slots, and holiday prices are now applied by the system itself."
+        ],
+        "notaCapturas": "The product interface is in Portuguese. Screenshots from December 2026, taken in a demo environment separate from production.",
+        "funcionalidades": [
+          {
+            "titulo": "Client experience",
+            "itens": [
+              "Website with an introduction, services with prices, past work, and contact",
+              "Three-step online booking, with services and add-ons",
+              "Only the times that fit the chosen service are offered",
+              "Booking summary before confirming",
+              "Check and cancel an appointment through a link, no login required",
+              "Terms of use and privacy"
+            ]
+          },
+          {
+            "titulo": "Admin dashboard",
+            "itens": [
+              "Daily, weekly, monthly, and list views, with intentional overlaps",
+              "Appointment management and time blocking, with a warning about existing bookings",
+              "Recurring appointments and monthly packages",
+              "Special opening hours, with an impact preview of each change",
+              "Services, special prices for set periods, and a limit on upcoming bookings per client",
+              "Client records, ready-made reminder messages, and management reports",
+              "Email notice for every booking made on the website",
+              "Works on desktop and phone"
+            ]
+          }
+        ],
+        "participacao": [
+          "I led requirements gathering with the client, feature definition, the organization of the development work, business rule validation, manual testing, and maintenance of the application. I took part in the technical decisions and approved each release.",
+          "Development was AI-assisted, with Claude Code implementing most of the code and the automated tests. I used cross-reviews between models, technical audits, and manual validation to find problems and improve the system’s quality."
+        ],
+        "arquitetura": {
+          "rotulo": "Architecture diagram: the public website and the dashboard, both in React, call a REST API built with Node.js and Express, which applies authentication, validation, and business rules and writes to MongoDB.",
+          "cliente": "Browser",
+          "aplicacao": "A single React application",
+          "nos": [
+            {
+              "nome": "Public website",
+              "tec": "React",
+              "desc": "Presentation and booking"
+            },
+            {
+              "nome": "Admin dashboard",
+              "tec": "React",
+              "desc": "The barber’s routine, behind a login"
+            }
+          ],
+          "chamada": "HTTP and JSON",
+          "api": {
+            "nome": "REST API",
+            "tec": "Node.js + Express",
+            "itens": [
+              {
+                "titulo": "Authentication",
+                "texto": "JWT on dashboard routes"
+              },
+              {
+                "titulo": "Validation",
+                "texto": "Input checked with Zod"
+              },
+              {
+                "titulo": "Business rules",
+                "texto": "Availability, pricing, and recurrence"
+              }
+            ]
+          },
+          "acesso": "Mongoose",
+          "banco": {
+            "nome": "MongoDB",
+            "desc": "Persistence, transactions, and unique indexes"
+          },
+          "nota": "Once confirmed, a booking made on the website triggers an email notice."
+        },
+        "decisoes": [
+          {
+            "titulo": "Concurrency control for bookings",
+            "texto": "Every operation that takes or moves a time slot runs in a transaction that writes to a single control document before committing. If two compete, only one commits; the other is rolled back and run again from the start, now reading the updated schedule. A unique index adds protection against two slots starting at the same instant; on its own it doesn’t cover overlaps, and overbooking from the dashboard is an intentional exception."
+          },
+          {
+            "titulo": "Retries without duplicates",
+            "texto": "Each request carries a key, stored in the same transaction as the booking. If the connection drops and the request is sent again, the system returns the existing booking instead of creating another."
+          },
+          {
+            "titulo": "Input and rules checked on the server",
+            "texto": "Incoming data is validated before it reaches the rules. Availability, duration, and price are calculated by the API, not by the browser."
+          },
+          {
+            "titulo": "Dates, time zone, and money",
+            "texto": "Business dates in São Paulo time, stored together with the UTC instant. Amounts in cents, with a price snapshot on each booking so later price changes don’t alter what was agreed."
+          },
+          {
+            "titulo": "Behavior under failure",
+            "texto": "Without transaction protection, or during maintenance, the schedule stops accepting bookings instead of writing unprotected. When it can’t tell whether something was saved, the message asks to check the schedule. A failed email doesn’t undo a booking."
+          }
+        ],
+        "evidencias": [
+          {
+            "titulo": "Concurrency and failure tests",
+            "texto": "Some tests fire 60 simultaneous requests; others cover retries, midnight, special hours, and security, against an in-memory MongoDB."
+          },
+          {
+            "titulo": "Continuous integration",
+            "texto": "Back-end tests and front-end build automated on GitHub Actions."
+          },
+          {
+            "titulo": "December record",
+            "texto": "469 tests passed in the check run before the release of December 7, 2026. It is a record from that date, not a current run."
+          },
+          {
+            "titulo": "Audits",
+            "texto": "Security and dependency audit documented in December 2026."
+          },
+          {
+            "titulo": "Manual validation",
+            "texto": "My own tests on computer and iPhone before release. The fix released on December 3, 2026, was also validated by the client in production."
+          }
+        ],
+        "situacao": [
+          "In production, with maintenance as the client needs it.",
+          "From the dashboard, the barber can deliberately book overlapping appointments.",
+          "WhatsApp reminders need one click in the dashboard; they are not automatic.",
+          "The dashboard is for the barber only, so there is no public demo of it."
+        ],
+        "telas": [
+          {
+            "id": "cliente",
+            "titulo": "Client experience",
+            "texto": "The website, shown at the top of this page, leads to booking. Afterwards, clients can check or cancel their own booking through a link."
+          },
+          {
+            "id": "operacao",
+            "titulo": "Day-to-day operations",
+            "texto": "The schedule brings the barber’s week together. When he blocks a time range, the dashboard warns about existing bookings. Overlapping appointments he adds there are intentional."
+          },
+          {
+            "id": "regras",
+            "titulo": "Business rules",
+            "texto": "Recurring appointments, monthly packages, and special opening hours, with an impact preview before saving. The system also applies special prices for configurable periods."
+          },
+          {
+            "id": "comercial",
+            "titulo": "Business management",
+            "texto": "Management reports by period. The figures shown come from the demo scenario."
+          },
+          {
+            "id": "celular",
+            "titulo": "Mobile experience",
+            "texto": "The day view in hand, to check between appointments."
+          }
+        ]
+      }
+    }
+  }
+}

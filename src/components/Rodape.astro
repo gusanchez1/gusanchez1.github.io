@@ -1,0 +1,81 @@
+---
+import { site } from '../data/site.ts';
+import { dicionarios } from '../i18n/index.ts';
+import { rotas, type Idioma, type Pagina } from '../i18n/rotas.ts';
+import { comBase } from '../lib/url.ts';
+import LinkExterno from './LinkExterno.astro';
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const t = dicionarios[idioma];
+const itens: [Pagina, string][] = [['projetos', t.nav.projetos], ['servicos', t.nav.servicos], ['sobre', t.nav.sobre], ['contato', t.nav.contato]];
+---
+
+<footer class="rodape">
+  <div class="wrap rodape__grade">
+    <div>
+      <p class="marca">{site.nome}</p>
+      <p class="suave">{t.cargo}<br />{t.rodape.local}</p>
+    </div>
+    <nav aria-label={t.rodape.navegar}>
+      <ul>{itens.map(([p, rotulo]) => (<li><a href={comBase(rotas[idioma][p])}>{rotulo}</a></li>))}</ul>
+    </nav>
+    <div>
+      <ul>
+        <li><a href={`mailto:${site.email}`}>{t.emailRotulo}</a></li>
+        <li><LinkExterno idioma={idioma} href={site.linkedin}>LinkedIn</LinkExterno></li>
+        <li><LinkExterno idioma={idioma} href={site.github}>GitHub</LinkExterno></li>
+        <li><a href={`${comBase(rotas[idioma].sobre)}#cv`}>{t.cvTitulo}</a></li>
+      </ul>
+    </div>
+    <div class="rodape__tema">
+      <button type="button" class="seguir so-js" data-seguir aria-pressed="true">{t.tema.sistema}</button>
+      <p class="suave">{t.rodape.atualizado}</p>
+    </div>
+  </div>
+</footer>
+
+<style is:global>
+  .rodape {
+    border-top: 1px solid var(--line);
+    padding-block: var(--s7);
+    font-size: 0.9375rem;
+  }
+  .rodape__grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr));
+    gap: var(--s6);
+  }
+  .rodape .suave {
+    color: var(--muted);
+  }
+  .rodape li a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s1);
+    min-height: 2.75rem;
+    color: var(--text);
+  }
+  .rodape .link {
+    font-weight: 400;
+  }
+  .rodape__tema {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s3);
+  }
+  @media (min-width: 40.01em) {
+    .rodape__grade {
+      grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+    }
+  }
+  @media (max-width: 40em) {
+    .rodape__grade > :first-child,
+    .rodape__tema {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

@@ -1,0 +1,37 @@
+---
+import { site } from '../data/site.ts';
+import { dicionarios } from '../i18n/index.ts';
+import type { Idioma } from '../i18n/rotas.ts';
+import Icone from './Icone.astro';
+
+interface Props {
+  idioma: Idioma;
+}
+const t = dicionarios[Astro.props.idioma];
+---
+
+<div data-copiar-bloco>
+  <div class="acoes">
+    <a class="botao botao--primario" href={`mailto:${site.email}`}>{t.email}</a>
+    <button type="button" class="botao botao--secundario so-js" data-copia={site.email} data-ok={t.copiado} data-erro={t.naoCopiado} data-ajuda={t.naoCopiadoAjuda}><Icone nome="copiar" /><span>{t.copiar}</span></button>
+  </div>
+  <p class="endereco" data-endereco>{site.email}</p>
+  <p class="endereco__aviso sr-only" role="status" data-aviso></p>
+</div>
+
+<script>
+  import '../scripts/copiar.ts';
+</script>
+
+<style is:global>
+  .endereco {
+    margin-top: var(--s3);
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .endereco__aviso {
+    margin-top: var(--s2);
+    font-weight: 600;
+    max-width: 68ch;
+  }
+</style>

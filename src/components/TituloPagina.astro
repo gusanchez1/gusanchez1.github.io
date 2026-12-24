@@ -1,0 +1,26 @@
+---
+interface Props {
+  titulo: string;
+  lede?: string;
+}
+const { titulo, lede } = Astro.props;
+---
+
+<div class="pagina-topo">
+  <div class="wrap">
+    <h1>{titulo}</h1>
+    {lede && <p class="lede">{lede}</p>}
+  </div>
+</div>
+
+<style>
+  .pagina-topo {
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--line);
+    padding-block: var(--s7);
+  }
+  .lede {
+    margin-top: var(--s4);
+    color: var(--text);
+  }
+</style>

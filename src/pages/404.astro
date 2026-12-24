@@ -1,0 +1,35 @@
+---
+import { dicionarios } from '../i18n/index.ts';
+import { rotas } from '../i18n/rotas.ts';
+import Base from '../layouts/Base.astro';
+import { comBase } from '../lib/url.ts';
+
+// O GitHub Pages usa este arquivo para qualquer endereço inexistente, por isso é bilíngue.
+const { pt, en } = dicionarios;
+---
+
+<Base idioma="pt" pagina="404" titulo={`${pt.naoEncontrada.titulo} · ${en.naoEncontrada.titulo}`} descricao={pt.naoEncontrada.texto} caminho="404.html" caminhoOutro={rotas.en.home}>
+  <div class="secao">
+    <div class="wrap">
+      <h1>{pt.naoEncontrada.titulo}</h1>
+      <p>{pt.naoEncontrada.texto}</p>
+      <div class="acoes"><a class="botao botao--primario" href={comBase(rotas.pt.home)}>{pt.naoEncontrada.voltar}</a></div>
+      <div class="ingles" lang="en">
+        <h2>{en.naoEncontrada.titulo}</h2>
+        <p>{en.naoEncontrada.texto}</p>
+        <div class="acoes"><a class="botao botao--secundario" href={comBase(rotas.en.home)}>{en.naoEncontrada.voltar}</a></div>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  p {
+    margin-top: var(--s4);
+  }
+  .ingles {
+    margin-top: var(--s7);
+    padding-top: var(--s6);
+    border-top: 1px solid var(--line);
+  }
+</style>

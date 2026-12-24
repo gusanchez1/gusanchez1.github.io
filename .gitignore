@@ -1,5 +1,9 @@
 node_modules/
-dist/
+/dist/
+.astro/
+/test-results/
+/playwright-report/
+/resultados/
 .env
 .env.*
 *.log

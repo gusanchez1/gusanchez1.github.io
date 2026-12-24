@@ -1,0 +1,94 @@
+---
+import { dicionarios } from '../i18n/index.ts';
+import type { Idioma } from '../i18n/rotas.ts';
+import { vitrineDe, type Projeto } from '../lib/projetos.ts';
+import Figura from './Figura.astro';
+
+interface Props {
+  idioma: Idioma;
+  projeto: Projeto;
+  class?: string;
+}
+const { idioma, projeto, class: classe } = Astro.props;
+const t = dicionarios[idioma];
+const telas = vitrineDe(projeto);
+---
+
+<div class:list={['vitrine', classe]} data-telas>
+  {
+    telas.length > 1 && (
+      <div class="abas so-js" role="group" aria-label={t.vitrine}>
+        {telas.map((tela, i) => (
+          <button type="button" data-aba aria-pressed={i === 0 ? 'true' : 'false'}>{tela.aba![idioma]}</button>
+        ))}
+      </div>
+    )
+  }
+  {
+    telas.map((tela, i) => (
+      <Figura idioma={idioma} imagem={tela} prioritaria={i === 0} class={`tela--quadro vitrine__tela${i === 0 ? ' is-ativa' : ''}`} tamanhos="(min-width: 75em) 45rem, (min-width: 56em) 64vw, 92vw" data-tela />
+    ))
+  }
+</div>
+
+<script>
+  import '../scripts/vitrine.ts';
+</script>
+
+<style is:global>
+  .vitrine {
+    min-width: 0;
+  }
+  .abas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s1);
+    margin-bottom: var(--s3);
+  }
+  .abas button {
+    min-height: 2.75rem;
+    padding: var(--s2) var(--s4);
+    background: none;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .abas button:hover {
+    color: var(--text);
+  }
+  .abas button[aria-pressed='true'] {
+    color: var(--text);
+    border-bottom-color: var(--accent);
+  }
+  /* Sem JavaScript, todas as telas aparecem, uma abaixo da outra */
+  .js .vitrine__tela:not(.is-ativa) {
+    display: none;
+  }
+  .vitrine__tela + .vitrine__tela {
+    margin-top: var(--s5);
+  }
+  .js .vitrine__tela + .vitrine__tela {
+    margin-top: 0;
+  }
+  .js .vitrine__tela.is-ativa {
+    animation: surgir 0.2s ease-out;
+  }
+  @keyframes surgir {
+    from {
+      opacity: 0.35;
+    }
+  }
+  @media (max-width: 30em) {
+    .abas {
+      gap: 0;
+      margin-bottom: var(--s2);
+    }
+    .abas button {
+      flex: 1 0 auto;
+      padding-inline: var(--s2);
+      font-size: 0.9375rem;
+    }
+  }
+</style>

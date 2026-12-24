@@ -1,0 +1,74 @@
+---
+import Figura from '../components/Figura.astro';
+import Icone from '../components/Icone.astro';
+import LinkExterno from '../components/LinkExterno.astro';
+import OutrosProjetos from '../components/OutrosProjetos.astro';
+import TituloPagina from '../components/TituloPagina.astro';
+import { dicionarios } from '../i18n/index.ts';
+import { outroIdioma, rotaCaso, rotas, type Idioma } from '../i18n/rotas.ts';
+import Base from '../layouts/Base.astro';
+import { capaDe, listarProjetos } from '../lib/projetos.ts';
+import { comBase } from '../lib/url.ts';
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const t = dicionarios[idioma];
+const [destaque, ...outros] = await listarProjetos();
+const textos = destaque?.textos[idioma];
+const capa = destaque && capaDe(destaque);
+---
+
+<Base idioma={idioma} pagina="projetos" titulo={t.paginas.projetos.titulo} descricao={t.paginas.projetos.descricao} caminho={rotas[idioma].projetos} caminhoOutro={rotas[outroIdioma(idioma)].projetos}>
+  <TituloPagina titulo={t.secoes.projetosPagina} lede={t.projetosIntro} />
+  <div class="secao">
+    <div class="wrap">
+      {
+        destaque && textos && (
+          <article class:list={['destaque', { 'destaque--sem-imagem': !capa }]} id={destaque.id} aria-labelledby={`${destaque.id}-t`}>
+            {capa && <Figura idioma={idioma} imagem={capa} prioritaria class="tela--quadro" tamanhos="(min-width: 75em) 42rem, (min-width: 52em) 58vw, 92vw" />}
+            <div class="destaque__texto">
+              <h2 id={`${destaque.id}-t`}>{destaque.nome}</h2>
+              <p class="estado">{t.tipos[destaque.tipo]} · {t.estados[destaque.estado]}</p>
+              <p>{textos.resumo}</p>
+              {(textos.caso || destaque.site || destaque.repositorio) && (
+                <div class="acoes">
+                  {textos.caso && (
+                    <a class="botao botao--primario" href={comBase(rotaCaso(idioma, textos.slug))}>{t.acoes.caso}<Icone nome="seta" /></a>
+                  )}
+                  {destaque.site && <LinkExterno idioma={idioma} href={destaque.site} class="botao botao--secundario">{t.acoes.aoVivo}</LinkExterno>}
+                  {destaque.repositorio && <LinkExterno idioma={idioma} href={destaque.repositorio}>{t.acoes.repositorio}</LinkExterno>}
+                </div>
+              )}
+              {textos.aviso && <p class="nota">{textos.aviso}</p>}
+            </div>
+          </article>
+        )
+      }
+      {!destaque && <p class="lede">{t.semProjetos}</p>}
+      <OutrosProjetos idioma={idioma} projetos={outros} nivel="h2" />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .destaque {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: var(--s7);
+    align-items: center;
+  }
+  .destaque--sem-imagem {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .destaque__texto {
+    max-width: 68ch;
+  }
+  @media (max-width: 52em) {
+    .destaque {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s5);
+    }
+  }
+</style>

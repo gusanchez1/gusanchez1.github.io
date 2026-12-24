@@ -1,0 +1,22 @@
+{
+  "publicado": true,
+  "ordem": 100,
+  "destaque": false,
+  "nome": "Projeto de exemplo FIXTURE-DE-TESTE",
+  "tipo": "estudo",
+  "estado": "concluido",
+  "imagens": [
+    {
+      "id": "capa",
+      "desktop": {
+        "fontes": ["../../assets/img/nardelli/vitrine-1-site-desktop-640w.webp"],
+        "alt": { "pt": "Imagem de teste", "en": "Test image" },
+        "legenda": { "pt": "Imagem de teste", "en": "Test image" }
+      }
+    }
+  ],
+  "textos": {
+    "pt": { "slug": "fixture-de-teste", "resumo": "FIXTURE-DE-TESTE: texto de um projeto que não existe, usado só para testar o layout." },
+    "en": { "slug": "test-fixture", "resumo": "FIXTURE-DE-TESTE: text for a project that does not exist, used only to test the layout." }
+  }
+}

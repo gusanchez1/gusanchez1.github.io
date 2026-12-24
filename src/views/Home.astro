@@ -1,0 +1,437 @@
+---
+import Chamada from '../components/Chamada.astro';
+import ContatoAcoes from '../components/ContatoAcoes.astro';
+import Icone from '../components/Icone.astro';
+import LinkExterno from '../components/LinkExterno.astro';
+import OutrosProjetos from '../components/OutrosProjetos.astro';
+import Tecnologias from '../components/Tecnologias.astro';
+import Trajetoria from '../components/Trajetoria.astro';
+import Vitrine from '../components/Vitrine.astro';
+import { site } from '../data/site.ts';
+import { dicionarios } from '../i18n/index.ts';
+import { ancoras, outroIdioma, rotaCaso, rotas, type Idioma } from '../i18n/rotas.ts';
+import Base from '../layouts/Base.astro';
+import { listarProjetos, vitrineDe } from '../lib/projetos.ts';
+import { comBase } from '../lib/url.ts';
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const t = dicionarios[idioma];
+const a = ancoras[idioma];
+const projetos = await listarProjetos();
+const [destaque, ...outros] = projetos;
+const textos = destaque?.textos[idioma];
+const cv = site.curriculos[idioma];
+const temTelas = !!destaque && vitrineDe(destaque).length > 0;
+const retrato = site.foto.pequena;
+---
+
+<Base idioma={idioma} pagina="home" titulo={t.paginas.home.titulo} descricao={t.paginas.home.descricao} caminho={rotas[idioma].home} caminhoOutro={rotas[outroIdioma(idioma)].home}>
+  <section class="hero" id={a.topo}>
+    <div class="wrap hero__grade">
+      <div>
+        <h1><span class="hero__nome">{site.nome}</span> <span class="hero__cargo">{t.cargo}.</span></h1>
+        <p class="hero__apoio">{t.hero.apoio}</p>
+        <ul class="hero__meta">{t.hero.meta.map((m) => <li>{m}</li>)}</ul>
+      </div>
+      <div class="hero__lado">
+        <div class="acoes">
+          <a class="botao botao--primario" href={`#${a.projetos}`}>{t.hero.projetos}</a>
+          <a class="botao botao--secundario" href={`#${a.contato}`}>{t.hero.contato}</a>
+        </div>
+        <ul class="hero__links">
+          <li><a class="link" href={comBase(cv.arquivo)} download={cv.baixarComo} hreflang={cv.lang}><Icone nome="baixar" />{t.hero.curriculo}</a></li>
+          <li><LinkExterno idioma={idioma} href={site.github}>GitHub</LinkExterno></li>
+          <li><LinkExterno idioma={idioma} href={site.linkedin}>LinkedIn</LinkExterno></li>
+        </ul>
+        <p class="hero__disp">{t.hero.disponivel}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="palco" id={a.projetos} aria-labelledby="pj-t">
+    {
+      !destaque && (
+        <div class="wrap">
+          <h2 class="rotulo-secao" id="pj-t">{t.secoes.projetos}</h2>
+          <p>{t.semProjetos}</p>
+        </div>
+      )
+    }
+    {
+      destaque && textos && (
+        <article class:list={['wrap', 'palco__grade', { 'palco__grade--sem-imagem': !temTelas }]} id={destaque.id} aria-labelledby={`${destaque.id}-t`}>
+          <header class="palco__titulo">
+            <h2 class="rotulo-secao" id="pj-t">{t.secoes.projetos}</h2>
+            <h3 id={`${destaque.id}-t`}>{destaque.nome}</h3>
+            <p class="estado">{t.tipos[destaque.tipo]} · {t.estados[destaque.estado]}</p>
+          </header>
+          {temTelas && <Vitrine idioma={idioma} projeto={destaque} class="palco__telas" />}
+          <div class="palco__texto">
+            <p class="palco__chamada">{textos.chamada ?? textos.resumo}</p>
+            {textos.beneficios && <ul class="beneficios">{textos.beneficios.map((b) => <li>{b}</li>)}</ul>}
+            {(textos.caso || destaque.site || destaque.repositorio) && (
+              <div class="acoes">
+                {textos.caso && (
+                  <a class="botao botao--primario" href={comBase(rotaCaso(idioma, textos.slug))}>{t.acoes.caso}<Icone nome="seta" /></a>
+                )}
+                {destaque.site && <LinkExterno idioma={idioma} href={destaque.site} class="botao botao--secundario">{t.acoes.aoVivo}</LinkExterno>}
+                {destaque.repositorio && <LinkExterno idioma={idioma} href={destaque.repositorio}>{t.acoes.repositorio}</LinkExterno>}
+              </div>
+            )}
+            {textos.aviso && <p class="nota">{textos.aviso}</p>}
+          </div>
+        </article>
+      )
+    }
+    <div class="wrap">
+      <OutrosProjetos idioma={idioma} projetos={outros} />
+      {outros.length > 0 && <p class="palco__todos"><a class="link" href={comBase(rotas[idioma].projetos)}>{t.acoes.todos}</a></p>}
+    </div>
+  </section>
+
+  <section class="secao compacta" id={a.tecnologias} aria-labelledby={`${a.tecnologias}-t`}>
+    <div class="wrap">
+      <h2 class="h-secao" id={`${a.tecnologias}-t`}>{t.secoes.tecnologias}</h2>
+      <Tecnologias idioma={idioma} projetos={projetos} />
+    </div>
+  </section>
+
+  <section class="secao compacta faixa" id={a.servicos} aria-labelledby={`${a.servicos}-t`}>
+    <div class="wrap">
+      <h2 class="h-secao" id={`${a.servicos}-t`}>{t.secoes.servicos}</h2>
+      <ul class="servicos">{t.servicos.map(([nome, texto]) => (<li><h3>{nome}</h3><p>{texto}</p></li>))}</ul>
+      <p><a class="link" href={comBase(rotas[idioma].servicos)}>{t.etapasTitulo}</a></p>
+    </div>
+  </section>
+
+  <section class="secao compacta" id={a.sobre} aria-labelledby={`${a.sobre}-t`}>
+    <div class="wrap resumo">
+      <img class="resumo__foto" src={comBase(retrato.arquivo)} width={retrato.largura} height={retrato.altura} alt={t.retrato} loading="lazy" decoding="async" />
+      <div class="resumo__texto">
+        <h2 class="h-secao" id={`${a.sobre}-t`}>{t.secoes.sobre}</h2>
+        {t.sobreCurto.map((p) => <p>{p}</p>)}
+        <p><a class="link" href={comBase(rotas[idioma].sobre)}>{t.sobreLink}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao compacta faixa" id={a.formacao} aria-labelledby={`${a.formacao}-t`}>
+    <div class="wrap">
+      <h2 class="h-secao" id={`${a.formacao}-t`}>{t.secoes.formacao}</h2>
+      <div class="trajetoria-curta">
+        <Trajetoria linhas={t.trajetoriaCurta} />
+        <p><a class="link" href={`${comBase(rotas[idioma].sobre)}#experiencia`}>{t.trajetoriaLink}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <Chamada id={a.contato} titulo={t.contatoTitulo} texto={t.contatoTexto}>
+    <ContatoAcoes idioma={idioma} />
+  </Chamada>
+</Base>
+
+<style>
+  /* Abertura */
+  .hero {
+    background: var(--surface-2);
+    padding-block: var(--s5);
+  }
+  .hero__grade {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: var(--s5) var(--s7);
+    align-items: end;
+  }
+  .hero h1 {
+    letter-spacing: normal;
+  }
+  .hero__nome {
+    display: block;
+    font-size: clamp(1.1875rem, 1rem + 0.8vw, 1.5rem);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .hero__cargo {
+    display: block;
+    margin-top: var(--s1);
+    font-size: clamp(2rem, 1.1rem + 3.4vw, 3.5rem);
+    font-weight: 780;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    color: var(--accent-text);
+    text-wrap: balance;
+  }
+  .hero__apoio {
+    margin-top: var(--s4);
+    max-width: 34em;
+    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+    line-height: 1.5;
+  }
+  .hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: var(--s3);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  .hero__meta li:not(:last-child)::after {
+    content: '·';
+    padding-inline: var(--s2);
+  }
+  .hero__lado .acoes {
+    margin-top: 0;
+  }
+  .hero__links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--s5);
+    margin-top: var(--s2);
+  }
+  .hero__disp {
+    margin-top: var(--s2);
+    padding-top: var(--s3);
+    border-top: 1px solid var(--line-strong);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  @media (min-width: 56.01em) {
+    .hero__cargo {
+      font-size: clamp(2.25rem, 4.4vw, 3.5rem);
+    }
+  }
+  @media (max-width: 56em) {
+    .hero__grade {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s4);
+    }
+  }
+  @media (min-width: 40em) and (max-width: 56em) {
+    .hero__lado {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: var(--s5);
+    }
+    .hero__links {
+      margin-top: 0;
+    }
+    .hero__disp {
+      flex: 1 0 100%;
+    }
+  }
+  @media (max-width: 30em) {
+    .hero {
+      padding-block: var(--s3) var(--s4);
+    }
+    .hero__cargo {
+      font-size: clamp(1.5rem, 7.5vw, 2.125rem);
+    }
+    .hero__apoio {
+      margin-top: var(--s3);
+    }
+    .hero__meta {
+      margin-top: var(--s2);
+      font-size: 0.875rem;
+    }
+    .hero__lado .acoes {
+      gap: var(--s2);
+    }
+    .hero__lado .acoes .botao {
+      flex: 1 1 9rem;
+      padding-inline: var(--s3);
+    }
+    .hero__links {
+      column-gap: var(--s4);
+      margin-top: var(--s1);
+    }
+    .hero__disp {
+      margin-top: 0;
+      padding-top: var(--s2);
+    }
+  }
+  /* Telas baixas e largas (celular deitado): duas colunas mais cedo */
+  @media (min-width: 40em) and (max-height: 32em) {
+    .hero {
+      padding-block: var(--s4);
+    }
+    .hero__grade {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--s4) var(--s5);
+      align-items: center;
+    }
+    .hero__lado {
+      display: block;
+    }
+    .hero__cargo {
+      font-size: 2rem;
+    }
+    .hero__apoio {
+      margin-top: var(--s2);
+      font-size: 1.0625rem;
+    }
+  }
+
+  /* Projeto em destaque */
+  .palco {
+    background: var(--surface);
+    border-block: 1px solid var(--line);
+    padding-block: var(--s6) var(--s5);
+  }
+  .palco__grade {
+    display: grid;
+    grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+    grid-template-areas: 'telas titulo' 'telas texto';
+    grid-template-rows: auto 1fr;
+    column-gap: var(--s7);
+  }
+  .palco__grade--sem-imagem {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'titulo' 'texto';
+    grid-template-rows: none;
+  }
+  .palco__titulo {
+    grid-area: titulo;
+  }
+  .palco__grade > :global(.palco__telas) {
+    grid-area: telas;
+  }
+  .palco__texto {
+    grid-area: texto;
+    max-width: 68ch;
+  }
+  .rotulo-secao {
+    margin-bottom: var(--s3);
+    font: 700 1rem/1.3 var(--f-body);
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+  .rotulo-secao::before {
+    content: '';
+    display: block;
+    width: 2.5rem;
+    height: 4px;
+    margin-bottom: var(--s3);
+    background: var(--accent);
+  }
+  .palco__titulo h3 {
+    font-size: clamp(1.875rem, 1.4rem + 1.6vw, 2.75rem);
+  }
+  .palco__titulo .estado {
+    margin-bottom: var(--s3);
+  }
+  .palco__chamada {
+    font-size: 1.125rem;
+    margin-bottom: var(--s4);
+  }
+  .beneficios li {
+    padding-block: var(--s3);
+    border-top: 1px solid var(--line);
+    font-weight: 600;
+  }
+  .palco__texto .nota {
+    margin-top: var(--s3);
+  }
+  .palco__todos {
+    margin-top: var(--s4);
+  }
+  @media (max-width: 56em) {
+    .palco {
+      padding-top: var(--s5);
+    }
+    .palco__grade {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'titulo' 'telas' 'texto';
+      grid-template-rows: none;
+      row-gap: var(--s3);
+    }
+    .rotulo-secao {
+      margin-bottom: var(--s1);
+    }
+    .rotulo-secao::before {
+      display: none;
+    }
+    .palco__titulo .estado {
+      margin-block: var(--s1) 0;
+    }
+  }
+  @media (max-width: 30em) {
+    .palco {
+      padding-top: var(--s3);
+    }
+    .palco__grade {
+      row-gap: var(--s2);
+    }
+    .palco__titulo h3 {
+      font-size: 1.625rem;
+    }
+    .palco__titulo .estado {
+      font-size: 1rem;
+    }
+  }
+  @media (min-width: 40em) and (max-height: 32em) {
+    .palco {
+      padding-top: var(--s4);
+    }
+  }
+
+  /* Serviços, resumo sobre mim e trajetória */
+  .servicos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s6);
+  }
+  .servicos li {
+    border-top: 1px solid var(--line);
+    padding-block: var(--s4) var(--s5);
+  }
+  .servicos h3 {
+    margin-bottom: var(--s2);
+  }
+  @media (max-width: 40em) {
+    .servicos {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (min-width: 62em) {
+    .servicos {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: var(--s5);
+    }
+  }
+  .resumo {
+    display: grid;
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+    gap: var(--s7);
+    align-items: start;
+  }
+  .resumo__foto {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--r3);
+  }
+  .resumo__texto {
+    max-width: 68ch;
+  }
+  .resumo__texto p + p {
+    margin-top: var(--s3);
+  }
+  @media (max-width: 40em) {
+    .resumo {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s5);
+    }
+    .resumo__foto {
+      max-width: 9rem;
+    }
+  }
+  .trajetoria-curta {
+    max-width: 52rem;
+  }
+  .trajetoria-curta p {
+    margin-top: var(--s3);
+  }
+</style>

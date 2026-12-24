@@ -1,0 +1,101 @@
+/* Cores, fontes e medidas. O tema segue o sistema; data-tema registra a escolha manual. */
+:root {
+  color-scheme: light;
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-2: #d9e8f8;
+  --text: #172438;
+  --muted: #4a5a72;
+  --accent: #366aa5; /* preenchimentos e detalhes */
+  --accent-text: #2f5f96; /* texto e links */
+  --accent-hover: #294f7d;
+  --on-accent: #ffffff;
+  --line: #ccd8e8;
+  --line-strong: #66799a;
+  --mostra-sol: none;
+  --mostra-lua: block;
+
+  --f-display: 'Bricolage Grotesque', 'Reserva Titulo', system-ui, sans-serif;
+  --f-body: 'Source Sans 3', 'Reserva Texto', system-ui, sans-serif;
+
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --s8: 4rem;
+  --wrap: 70rem;
+  --gutter: clamp(16px, 4vw, 40px);
+  --secao: clamp(3rem, 7vw, 5.5rem);
+  --r1: 4px;
+  --r2: 8px;
+  --r3: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='light']) {
+    color-scheme: dark;
+    --bg: #131112;
+    --surface: #211c1e;
+    --surface-2: #39262a;
+    --text: #f5f0f1;
+    --muted: #bcb1b4;
+    --accent: #ef6464;
+    --accent-text: #f27c7c;
+    --accent-hover: #f58a8a;
+    --on-accent: #131112;
+    --line: #3a3134;
+    --line-strong: #8f7b7f;
+    --mostra-sol: block;
+    --mostra-lua: none;
+  }
+}
+
+/* Mesmos valores do bloco acima, para quem escolhe o escuro num sistema claro. */
+:root[data-tema='dark'] {
+  color-scheme: dark;
+  --bg: #131112;
+  --surface: #211c1e;
+  --surface-2: #39262a;
+  --text: #f5f0f1;
+  --muted: #bcb1b4;
+  --accent: #ef6464;
+  --accent-text: #f27c7c;
+  --accent-hover: #f58a8a;
+  --on-accent: #131112;
+  --line: #3a3134;
+  --line-strong: #8f7b7f;
+  --mostra-sol: block;
+  --mostra-lua: none;
+}
+
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('../assets/fonts/bricolage-grotesque.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../assets/fonts/source-sans-3.woff2') format('woff2');
+}
+
+/* Reserva com largura ajustada (medida contra Arial): as linhas quase não mudam quando a fonte chega. */
+@font-face {
+  font-family: 'Reserva Texto';
+  src: local('Arial');
+  size-adjust: 92.7%;
+}
+
+@font-face {
+  font-family: 'Reserva Titulo';
+  src: local('Arial Bold'), local('Arial');
+  size-adjust: 90.5%;
+}

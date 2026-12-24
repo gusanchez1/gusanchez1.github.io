@@ -1,0 +1,16 @@
+{
+  "liberado": false,
+  "confirmacoes": {
+    "publicacaoAprovada": false,
+    "capturasDefinitivasAprovadas": true,
+    "dadosVisiveisNasCapturasConferidos": true,
+    "indicadoresFinanceirosAutorizados": true,
+    "curriculosRevisados": true,
+    "validacaoEmDispositivoReal": false,
+    "auditoriaFinal": true,
+    "workflowRemotoConferido": false
+  },
+  "projetosAutorizados": {
+    "nardelli-barber": true
+  }
+}

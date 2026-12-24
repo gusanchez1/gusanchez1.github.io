@@ -1,0 +1,93 @@
+---
+import { dicionarios } from '../i18n/index.ts';
+import type { Idioma } from '../i18n/rotas.ts';
+import type { Projeto } from '../lib/projetos.ts';
+import Cartao from './Cartao.astro';
+
+interface Props {
+  idioma: Idioma;
+  projetos: Projeto[];
+  nivel?: 'h2' | 'h3';
+}
+const { idioma, projetos, nivel = 'h3' } = Astro.props;
+---
+
+{
+  projetos.length > 0 && (
+    <div class="outros">
+      <p class="rotulo">{dicionarios[idioma].secoes.outros}</p>
+      <ul class="outros__lista">
+        {projetos.map((projeto) => (
+          <Cartao idioma={idioma} projeto={projeto} nivel={nivel} />
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+<style is:global>
+  .outros {
+    margin-top: var(--s7);
+  }
+  .outros > .rotulo {
+    margin-bottom: var(--s3);
+  }
+  .outros__lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+    gap: var(--s6) var(--s5);
+  }
+  .outro {
+    min-width: 0;
+  }
+  .outro h2,
+  .outro h3 {
+    font-size: 1.1875rem;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  .outro p {
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+  .outro .outro__estado {
+    margin-block: var(--s1) var(--s2);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--accent-text);
+  }
+  .outro__imagem {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 8 / 5;
+    object-fit: contain;
+    margin-bottom: var(--s3);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r2);
+    background: var(--surface-2);
+  }
+  .outro__ligacoes {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--s5);
+  }
+  /* Um único projeto secundário ocupa a largura, em vez de sobrar em uma coluna */
+  @media (min-width: 40.01em) {
+    .outro:only-child {
+      grid-column: 1 / -1;
+      display: flex;
+      gap: var(--s5);
+      align-items: flex-start;
+    }
+    .outro:only-child .outro__imagem {
+      flex: 0 0 18rem;
+      width: 18rem;
+      margin: 0;
+    }
+    .outro:only-child .outro__texto {
+      flex: 1;
+      min-width: 0;
+      max-width: 40em;
+    }
+  }
+</style>

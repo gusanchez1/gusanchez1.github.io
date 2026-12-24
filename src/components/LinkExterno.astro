@@ -1,0 +1,14 @@
+---
+import { dicionarios } from '../i18n/index.ts';
+import type { Idioma } from '../i18n/rotas.ts';
+import Icone from './Icone.astro';
+
+interface Props {
+  idioma: Idioma;
+  href: string;
+  class?: string;
+}
+const { idioma, href, class: classe = 'link' } = Astro.props;
+---
+
+<a class={classe} href={href} target="_blank" rel="noopener noreferrer"><slot /><Icone nome="fora" /><span class="sr-only"> ({dicionarios[idioma].abreNovaAba})</span></a>

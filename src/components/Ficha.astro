@@ -1,0 +1,11 @@
+---
+interface Props {
+  linhas: [string, string][];
+  class?: string;
+}
+const { linhas, class: classe } = Astro.props;
+---
+
+<dl class:list={['ficha', classe]}>
+  {linhas.map(([rotulo, valor]) => (<div><dt>{rotulo}</dt><dd>{valor}</dd></div>))}
+</dl>

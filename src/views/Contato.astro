@@ -1,0 +1,94 @@
+---
+import ContatoAcoes from '../components/ContatoAcoes.astro';
+import Ficha from '../components/Ficha.astro';
+import Icone from '../components/Icone.astro';
+import LinkExterno from '../components/LinkExterno.astro';
+import TituloPagina from '../components/TituloPagina.astro';
+import { site } from '../data/site.ts';
+import { dicionarios } from '../i18n/index.ts';
+import { outroIdioma, rotas, type Idioma } from '../i18n/rotas.ts';
+import Base from '../layouts/Base.astro';
+import { comBase } from '../lib/url.ts';
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const t = dicionarios[idioma];
+---
+
+<Base idioma={idioma} pagina="contato" titulo={t.paginas.contato.titulo} descricao={t.paginas.contato.descricao} caminho={rotas[idioma].contato} caminhoOutro={rotas[outroIdioma(idioma)].contato}>
+  <TituloPagina titulo={t.contatoTitulo} lede={t.contatoTexto} />
+  <div class="secao">
+    <div class="wrap grade">
+      <div>
+        <ul class="assuntos">
+          {
+            t.assuntos.map(([assunto, texto]) => (
+              <li>
+                <a href={`mailto:${site.email}?subject=${encodeURIComponent(assunto)}`}>
+                  <strong>{assunto}</strong>
+                  <span>{texto}</span>
+                  <Icone nome="seta" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <ContatoAcoes idioma={idioma} />
+      </div>
+      <div>
+        <h2 class="rotulo">{t.outrosCanais}</h2>
+        <ul class="canais">
+          <li><LinkExterno idioma={idioma} href={site.linkedin}>LinkedIn</LinkExterno></li>
+          <li><LinkExterno idioma={idioma} href={site.github}>GitHub</LinkExterno></li>
+          <li><a class="link" href={`${comBase(rotas[idioma].sobre)}#cv`}>{t.cvTitulo}</a></li>
+        </ul>
+        <Ficha linhas={t.fatos} />
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+    gap: var(--s7);
+    align-items: start;
+  }
+  .assuntos a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--s4);
+    padding-block: var(--s4);
+    border-top: 1px solid var(--line-strong);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .assuntos strong {
+    font-family: var(--f-display);
+    font-size: 1.3125rem;
+  }
+  .assuntos span {
+    grid-column: 1;
+    color: var(--muted);
+  }
+  .assuntos a :global(.ico) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    color: var(--accent-text);
+    transition: transform 0.18s;
+  }
+  .assuntos a:hover strong {
+    text-decoration: underline;
+    color: var(--accent-text);
+  }
+  .assuntos a:hover :global(.ico) {
+    transform: translateX(4px);
+  }
+  .canais {
+    margin-block: var(--s2) var(--s5);
+  }
+</style>

@@ -1,0 +1,29 @@
+---
+interface Props {
+  linhas: [string, string, string][];
+}
+const { linhas } = Astro.props;
+---
+
+<ol class="trajetoria">
+  {linhas.map(([periodo, nome, local]) => (<li><span class="trajetoria__periodo">{periodo}</span><span><strong>{nome}</strong><br />{local}</span></li>))}
+</ol>
+
+<style is:global>
+  .trajetoria li {
+    display: grid;
+    grid-template-columns: minmax(8rem, 11rem) minmax(0, 1fr);
+    gap: var(--s2) var(--s5);
+    padding-block: var(--s3);
+    border-top: 1px solid var(--line);
+  }
+  .trajetoria__periodo {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  @media (max-width: 30em) {
+    .trajetoria li {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

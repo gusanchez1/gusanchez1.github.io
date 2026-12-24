@@ -1,56 +1,131 @@
-# Publica o site no GitHub Pages a cada push na branch main (ou manualmente, pela aba Actions).
-# Antes do primeiro uso: no repositório, Settings → Pages → Source: "GitHub Actions".
-name: Publicar no GitHub Pages
+# Verifica o projeto em todo pull request e push na main. Publicar é um passo separado e manual:
+# Actions → Verificar e publicar → Run workflow, na main, marcando "publicar" e informando o SHA do
+# commit autorizado. Mesmo assim, só publica com a liberação ligada (liberacao.json).
+# Push e merge nunca publicam: o site que está no ar não muda.
+# As actions são fixadas pelo SHA do commit; o comentário diz a versão correspondente.
+name: Verificar e publicar
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
+    inputs:
+      publicar:
+        description: Publicar no GitHub Pages depois de verificar
+        type: boolean
+        default: false
+      commit:
+        description: SHA completo (40 caracteres) do commit autorizado para publicação
+        type: string
+        default: ''
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
-# Uma publicação por vez; se outra começar, a que está em andamento termina primeiro
-concurrency:
-  group: pages
-  cancel-in-progress: false
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
 
 jobs:
-  build:
+  verificar:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      liberado: ${{ steps.liberacao.outputs.liberado }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
 
-      # Descobre o endereço do site: https://gusanchez1.github.io/<repositorio> ou o domínio próprio
-      - id: pages
-        uses: actions/configure-pages@v6
+      - name: Registrar o commit verificado
+        run: echo "::notice::Commit verificado - $GITHUB_SHA"
 
       - run: npm ci
+      - run: npm run check
       - run: npm test
+      - run: npm run build # prévia privada: serve só para os testes
+      - run: npm run test:dist
 
-      - run: npm run build
-        env:
-          # "/<repositorio>/" sem domínio próprio, "/" com domínio próprio
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
-          SITE_URL: ${{ steps.pages.outputs.base_url }}
+      # Na CI, só o Chromium. Os três navegadores rodam no computador (npm run test:e2e).
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --project=chromium
 
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: dist
+      # Só informa o que falta para publicar; não reprova a verificação.
+      - run: npm run liberacao || true
 
-  deploy:
-    needs: build
+      - name: Ler a chave de liberação
+        id: liberacao
+        run: |
+          liberado=$(node -p "require('./liberacao.json').liberado === true")
+          echo "liberado=$liberado" >> "$GITHUB_OUTPUT"
+          if [ "$liberado" != "true" ]; then
+            echo "::notice::Publicação desligada em liberacao.json. Nada será publicado."
+          fi
+
+  publicar:
+    needs: verificar
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      inputs.publicar &&
+      github.ref == 'refs/heads/main' &&
+      needs.verificar.outputs.liberado == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Conferir o commit autorizado
+        env:
+          COMMIT_AUTORIZADO: ${{ inputs.commit }}
+        run: |
+          if [ "$COMMIT_AUTORIZADO" != "$GITHUB_SHA" ]; then
+            echo "::error::O commit informado não é o que seria publicado ($GITHUB_SHA)."
+            exit 1
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      # Endereço do site: https://<usuario>.github.io ou o domínio configurado
+      - id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - run: npm ci
+
+      # Confere todas as pendências e o site gerado. Se algo faltar, para aqui.
+      - run: npm run build:publico
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+
+      - run: npm run test:dist
+        env:
+          PORTFOLIO_PUBLICO: '1'
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

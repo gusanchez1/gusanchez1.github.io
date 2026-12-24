@@ -1,0 +1,202 @@
+---
+import { site } from '../data/site.ts';
+import { dicionarios } from '../i18n/index.ts';
+import { outroIdioma, rotas, type Idioma, type Pagina } from '../i18n/rotas.ts';
+import { comBase } from '../lib/url.ts';
+import Icone from './Icone.astro';
+
+interface Props {
+  idioma: Idioma;
+  pagina: Pagina | 'caso' | '404';
+  /** Caminho da página equivalente no outro idioma. */
+  caminhoOutro: string;
+}
+const { idioma, pagina, caminhoOutro } = Astro.props;
+const t = dicionarios[idioma];
+const outro = dicionarios[outroIdioma(idioma)];
+const itens: [Pagina, string][] = [['projetos', t.nav.projetos], ['servicos', t.nav.servicos], ['sobre', t.nav.sobre], ['contato', t.nav.contato]];
+const atual = (p: Pagina) => (pagina === p ? 'page' : p === 'projetos' && pagina === 'caso' ? 'true' : undefined);
+---
+
+<header class="topo" data-topo>
+  <div class="wrap topo__dentro">
+    <a class="marca" href={comBase(rotas[idioma].home)}>{site.marca}</a>
+    <nav class="nav" id="menu" aria-label={t.nav.principal}>
+      <ul>
+        {itens.map(([p, rotulo]) => (<li><a href={comBase(rotas[idioma][p])} aria-current={atual(p)}>{rotulo}</a></li>))}
+        <li class="nav__cv"><a href={`${comBase(rotas[idioma].sobre)}#cv`}>{t.nav.curriculo}</a></li>
+      </ul>
+      <button type="button" class="seguir nav__sistema so-js" data-seguir aria-pressed="true">{t.tema.sistema}</button>
+    </nav>
+    <div class="topo__acoes">
+      <a class="idioma" data-idioma href={comBase(caminhoOutro)} hreflang={outro.lang} lang={outro.lang}>{t.outra}<span class="sr-only"> — {t.outraNome}</span></a>
+      <button type="button" class="icone botao-tema so-js" data-botao-tema data-escuro={t.tema.escuro} data-claro={t.tema.claro} aria-label={t.tema.escuro}><Icone nome="sol" class="ico-sol" /><Icone nome="lua" class="ico-lua" /></button>
+      <button type="button" class="icone botao-menu so-js" data-menu aria-expanded="false" aria-controls="menu" aria-label={t.nav.abrir} data-abrir={t.nav.abrir} data-fechar={t.nav.fechar}><Icone nome="menu" class="ico-menu" /><Icone nome="fechar" class="ico-fechar" /></button>
+    </div>
+  </div>
+</header>
+
+<script>
+  import '../scripts/tema.ts';
+  import '../scripts/menu.ts';
+  import '../scripts/idioma.ts';
+</script>
+
+<style is:global>
+  .topo {
+    position: relative;
+    z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .topo__dentro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--s5);
+    min-height: 4.25rem;
+  }
+  .marca {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-family: var(--f-display);
+    font-weight: 750;
+    font-size: 1.125rem;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav {
+    order: 2;
+    margin-left: auto;
+  }
+  .nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s1) var(--s2);
+  }
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: var(--s3);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .nav a:hover {
+    text-decoration: underline;
+    color: var(--accent-text);
+  }
+  .nav a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.5em;
+    color: var(--accent-text);
+  }
+  .nav__cv {
+    border-left: 1px solid var(--line);
+    margin-left: var(--s2);
+    padding-left: var(--s2);
+  }
+  .nav__sistema,
+  .botao-menu {
+    display: none;
+  }
+  .topo__acoes {
+    order: 3;
+    display: flex;
+    align-items: center;
+    gap: var(--s1);
+  }
+  .idioma {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    border: 1px solid transparent;
+    border-radius: var(--r2);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .idioma:hover {
+    border-color: var(--line-strong);
+  }
+  .botao-tema .ico-sol {
+    display: var(--mostra-sol);
+  }
+  .botao-tema .ico-lua {
+    display: var(--mostra-lua);
+  }
+  .ico-fechar,
+  .botao-menu[aria-expanded='true'] .ico-menu {
+    display: none;
+  }
+  .botao-menu[aria-expanded='true'] .ico-fechar {
+    display: block;
+  }
+
+  /* Menu do celular. Medido em "em" para valer também com fonte ampliada. */
+  @media (max-width: 57.49em) {
+    .nav {
+      order: 4;
+      width: 100%;
+      margin: 0;
+    }
+    .topo__acoes {
+      margin-left: auto;
+    }
+    .js .botao-menu {
+      display: inline-flex;
+    }
+    .js .nav {
+      display: none;
+    }
+    .js .topo.is-aberto .nav {
+      display: block;
+      padding-block: var(--s3) var(--s5);
+      border-top: 1px solid var(--line);
+    }
+    .nav ul {
+      flex-direction: column;
+      gap: 0;
+    }
+    .nav li {
+      border-bottom: 1px solid var(--line);
+    }
+    .nav a {
+      width: 100%;
+      padding-inline: 0;
+      min-height: 3rem;
+    }
+    .nav__cv {
+      border-left: 0;
+      margin: 0;
+      padding: 0;
+    }
+    .js .nav__sistema {
+      display: inline-block;
+      margin-top: var(--s4);
+    }
+  }
+  @media (max-width: 30em) {
+    .topo__dentro {
+      min-height: 3.5rem;
+    }
+  }
+  @media (max-width: 26em) {
+    .topo__dentro {
+      column-gap: var(--s2);
+    }
+    .marca {
+      font-size: 1rem;
+    }
+    .topo__acoes {
+      gap: 0;
+    }
+  }
+</style>
