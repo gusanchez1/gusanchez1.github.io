@@ -1,7 +1,7 @@
 {
-  "liberado": false,
+  "liberado": true,
   "confirmacoes": {
-    "publicacaoAprovada": false,
+    "publicacaoAprovada": true,
     "capturasDefinitivasAprovadas": true,
     "dadosVisiveisNasCapturasConferidos": true,
     "indicadoresFinanceirosAutorizados": true,
