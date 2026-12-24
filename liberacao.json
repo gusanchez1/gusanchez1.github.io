@@ -6,9 +6,9 @@
     "dadosVisiveisNasCapturasConferidos": true,
     "indicadoresFinanceirosAutorizados": true,
     "curriculosRevisados": true,
-    "validacaoEmDispositivoReal": false,
+    "validacaoEmDispositivoReal": true,
     "auditoriaFinal": true,
-    "workflowRemotoConferido": false
+    "workflowRemotoConferido": true
   },
   "projetosAutorizados": {
     "nardelli-barber": true
