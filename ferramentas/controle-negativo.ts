@@ -232,9 +232,29 @@ const CONTROLES: Controle[] = [
     esperado: /PRIVADO_Curriculo_PT_candidaturas\.pdf: currículo privado não pode ir para o site/,
   },
   {
-    nome: 'material financeiro presente sem autorização',
+    nome: 'material financeiro dos dois projetos presente sem autorização',
     aprovado: true,
     quebrar: (c) => c.editar('liberacao.json', '"indicadoresFinanceirosAutorizados": true', '"indicadoresFinanceirosAutorizados": false'),
+    verificar: publico,
+    esperado: /indicadores financeiros/,
+  },
+  {
+    nome: 'financeiro só no Nardelli, sem autorização',
+    aprovado: true,
+    quebrar: (c) => {
+      semAutorizacaoFinanceira(c);
+      retirarPilotagem(c);
+    },
+    verificar: publico,
+    esperado: /indicadores financeiros/,
+  },
+  {
+    nome: 'financeiro só no Pilotagem, sem autorização',
+    aprovado: true,
+    quebrar: (c) => {
+      semAutorizacaoFinanceira(c);
+      retirarFinanceiroDoNardelli(c);
+    },
     verificar: publico,
     esperado: /indicadores financeiros/,
   },
@@ -242,19 +262,36 @@ const CONTROLES: Controle[] = [
     nome: 'material financeiro retirado: a falta da autorização não bloqueia',
     aprovado: true,
     quebrar: (c) => {
-      c.editar('liberacao.json', '"indicadoresFinanceirosAutorizados": true', '"indicadoresFinanceirosAutorizados": false');
-      const arquivo = join(c.dir, 'src/content/projetos/nardelli-barber.json');
-      const projeto = JSON.parse(readFileSync(arquivo, 'utf8'));
-      projeto.imagens = projeto.imagens.filter((i: { id: string }) => i.id !== 'relatorios');
-      writeFileSync(arquivo, JSON.stringify(projeto, null, 2));
-      for (const m of lerManifesto(c.dir)) if (m.id.includes('relatorios')) rmSync(join(c.dir, m.caminho));
-      gravar(c.dir, lerManifesto(c.dir).filter((m) => !m.id.includes('relatorios')));
+      semAutorizacaoFinanceira(c);
+      retirarFinanceiroDoNardelli(c);
+      retirarPilotagem(c);
     },
     verificar: (c) => {
       const b = publico(c);
       return { ok: !b.ok, saida: b.ok ? 'build público aceito sem o material financeiro' : b.saida };
     },
     esperado: /build público aceito sem o material financeiro/,
+  },
+  ...['nardelli-barber', 'pilotagem'].map((id): Controle => ({
+    nome: `projeto sem autorização: ${id}`,
+    aprovado: true,
+    quebrar: (c) => c.editar('liberacao.json', `"${id}": true`, `"${id}": false`),
+    verificar: publico,
+    esperado: new RegExp(`${id}: autorização para publicar não confirmada`),
+  })),
+  {
+    nome: 'imagem do Pilotagem ausente',
+    aprovado: true,
+    quebrar: (c) => rmSync(join(c.dir, 'src/assets/img/pilotagem/venda-pacote-960w.webp')),
+    verificar: publico,
+    esperado: /venda-pacote-960w/,
+  },
+  {
+    nome: 'material do Pilotagem com aprovação pendente',
+    aprovado: true,
+    quebrar: (c) => mudarMateriais(c, (m) => m.id === 'pilotagem/auditoria' && Object.assign(m, PENDENTE)),
+    verificar: publico,
+    esperado: /material sem aprovação: pilotagem\/auditoria/,
   },
   {
     nome: 'artefato público sem autorização final',
@@ -274,6 +311,29 @@ function ligarMarcacoes(c: Copia) {
   for (const k of Object.keys(config.confirmacoes)) config.confirmacoes[k] = true;
   for (const k of Object.keys(config.projetosAutorizados)) config.projetosAutorizados[k] = true;
   writeFileSync(arquivo, JSON.stringify(config, null, 2));
+}
+
+function semAutorizacaoFinanceira(c: Copia) {
+  c.editar('liberacao.json', '"indicadoresFinanceirosAutorizados": true', '"indicadoresFinanceirosAutorizados": false');
+}
+
+function retirarMateriais(c: Copia, sai: (m: Material) => boolean) {
+  const materiais = lerManifesto(c.dir);
+  for (const m of materiais.filter(sai)) rmSync(join(c.dir, m.caminho));
+  gravar(c.dir, materiais.filter((m) => !sai(m)));
+}
+
+function retirarFinanceiroDoNardelli(c: Copia) {
+  const arquivo = join(c.dir, 'src/content/projetos/nardelli-barber.json');
+  const projeto = JSON.parse(readFileSync(arquivo, 'utf8'));
+  projeto.imagens = projeto.imagens.filter((i: { id: string }) => i.id !== 'relatorios');
+  writeFileSync(arquivo, JSON.stringify(projeto, null, 2));
+  retirarMateriais(c, (m) => m.id.startsWith('nardelli/') && m.id.includes('relatorios'));
+}
+
+function retirarPilotagem(c: Copia) {
+  rmSync(join(c.dir, 'src/content/projetos/pilotagem.json'));
+  retirarMateriais(c, (m) => m.projeto === 'pilotagem');
 }
 
 function mudarMateriais(c: Copia, mudar: (m: Material) => unknown) {

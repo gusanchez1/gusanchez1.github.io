@@ -14,7 +14,7 @@ export interface Dicionario {
   hero: { apoio: string; meta: string[]; projetos: string; contato: string; curriculo: string; disponivel: string };
   acoes: { caso: string; aoVivo: string; todos: string; falar: string; repositorio: string };
   secoes: { projetos: string; projetosPagina: string; outros: string; tecnologias: string; servicos: string; sobre: string; formacao: string };
-  tipos: Record<'cliente' | 'proprio' | 'estudo', string>;
+  tipos: Record<'cliente' | 'proprio' | 'estudo' | 'academico', string>;
   estados: Record<'em-producao' | 'em-desenvolvimento' | 'concluido', string>;
   imagemAmpliada: string;
   fecharImagem: string;
@@ -22,8 +22,9 @@ export interface Dicionario {
   abreNovaAba: string;
   vitrine: string;
   /** Aviso mostrado junto das capturas, conforme o que elas mostram. */
-  demonstracao: Record<'site' | 'agendamento' | 'painel', string>;
+  demonstracao: Record<'site' | 'agendamento' | 'painel' | 'sistema', string>;
   demonstracaoCurta: string;
+  demonstracaoCurtaSistema: string;
   telasSeparadas: string;
   semProjetos: string;
   retrato: string;
@@ -76,7 +77,7 @@ export interface Dicionario {
   caso: {
     migalha: string;
     sumario: string;
-    nomes: Record<'problema' | 'solucao' | 'valor' | 'telas' | 'faz' | 'participacao' | 'tecnico' | 'decisoes' | 'evidencias' | 'situacao', string>;
+    nomes: Record<'problema' | 'solucao' | 'valor' | 'telas' | 'faz' | 'participacao' | 'tecnico' | 'decisoes' | 'evolucao' | 'evidencias' | 'situacao', string>;
     tecnicoBotao: string;
     estudoDeCaso: string;
     baseTecnica: string;

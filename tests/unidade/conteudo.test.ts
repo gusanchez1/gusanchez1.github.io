@@ -82,8 +82,16 @@ test('cada competência aplicada aponta para uma seção que o estudo de caso te
 test('toda captura do Nardelli se declara demonstração, e os avisos dizem que os dados são fictícios', () => {
   const nardelli = projetos().find((p) => p.id === 'nardelli-barber')!;
   for (const i of nardelli.imagens) assert.ok(i.demonstracao, i.id);
-  for (const aviso of [...Object.values(dicionarios.pt.demonstracao), dicionarios.pt.demonstracaoCurta]) assert.match(aviso, /fictíci/i);
-  for (const aviso of [...Object.values(dicionarios.en.demonstracao), dicionarios.en.demonstracaoCurta]) assert.match(aviso, /fiction/i);
+  for (const aviso of [...Object.values(dicionarios.pt.demonstracao), dicionarios.pt.demonstracaoCurta, dicionarios.pt.demonstracaoCurtaSistema]) assert.match(aviso, /fictíci/i);
+  for (const aviso of [...Object.values(dicionarios.en.demonstracao), dicionarios.en.demonstracaoCurta, dicionarios.en.demonstracaoCurtaSistema]) assert.match(aviso, /fiction/i);
+});
+
+test('o Pilotagem é o segundo projeto, sem código, site ou vídeo, e toda captura se declara demonstração', () => {
+  const p = projetos().find((x) => x.id === 'pilotagem')!;
+  assert.equal(p.destaque, false);
+  assert.equal(p.tipo, 'academico');
+  assert.deepEqual([p.site, p.repositorio, p.video], [undefined, undefined, undefined]);
+  for (const i of p.imagens) assert.equal(i.demonstracao, 'sistema', i.id);
 });
 
 test('a versão de celular do painel não é descrita como semanal', () => {

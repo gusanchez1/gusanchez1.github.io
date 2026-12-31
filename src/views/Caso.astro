@@ -21,7 +21,8 @@ const caso = textos.caso!;
 const outro = outroIdioma(idioma);
 const capa = capaDe(projeto);
 const blocos = blocosDeTelas(projeto, idioma);
-const demonstracao = projeto.imagens.some((i) => i.demonstracao);
+// Aviso da seção de telas: o do painel, quando há, ou o do primeiro tipo de demonstração do projeto.
+const demonstracao = projeto.imagens.some((i) => i.demonstracao === 'painel') ? 'painel' : projeto.imagens.find((i) => i.demonstracao)?.demonstracao;
 // Agenda semanal e outras telas quase quadradas ocupam a linha inteira, sem perder a proporção.
 const inteira = (i: Projeto['imagens'][number]) => {
   const maior = i.desktop.fontes.at(-1) as { width: number; height: number };
@@ -43,6 +44,7 @@ const secoes = (
     ['participacao', caso.participacao],
     ['tecnico', caso.arquitetura],
     ['decisoes', caso.decisoes],
+    ['evolucao', caso.evolucao],
     ['evidencias', caso.evidencias],
     ['situacao', caso.situacao],
   ] as const
@@ -96,7 +98,7 @@ const tem = (id: (typeof secoes)[number]) => secoes.includes(id);
       {tem('telas') && (
         <section class="bloco" id="telas" aria-labelledby="telas-t">
           <h2 id="telas-t">{t.caso.nomes.telas}</h2>
-          {demonstracao && <p class="nota telas__aviso">{t.demonstracao.painel}</p>}
+          {demonstracao && <p class="nota telas__aviso">{t.demonstracao[demonstracao]}</p>}
           {caso.notaCapturas && <p class="nota">{caso.notaCapturas}</p>}
           {blocos.map((g) => (
             <div class:list={['grupo', { 'grupo--lado': g.imagens.length === 1 && !inteira(g.imagens[0]!) && !!g.texto }]}>
@@ -137,7 +139,7 @@ const tem = (id: (typeof secoes)[number]) => secoes.includes(id);
       {tem('tecnico') && (
         <section class="bloco" id="tecnico" aria-labelledby="tecnico-t"><h2 id="tecnico-t">{t.caso.nomes.tecnico}</h2><Diagrama diagrama={caso.arquitetura!} /></section>
       )}
-      {(['decisoes', 'evidencias'] as const).map((id) =>
+      {(['decisoes', 'evolucao', 'evidencias'] as const).map((id) =>
         tem(id) ? (
           <section class="bloco" id={id} aria-labelledby={`${id}-t`}>
             <h2 id={`${id}-t`}>{t.caso.nomes[id]}</h2>
@@ -236,8 +238,13 @@ const tem = (id: (typeof secoes)[number]) => secoes.includes(id);
     }
     .sumario {
       position: sticky;
-      top: var(--s5);
+      top: calc(var(--topo-fixo) + var(--s5));
       align-self: start;
+      /* Em janela baixa o índice rola por dentro; a folga lateral preserva o contorno de foco. */
+      max-height: calc(100vh - var(--topo-fixo) - var(--s6));
+      overflow-y: auto;
+      padding: var(--s1) var(--s2);
+      margin: calc(-1 * var(--s1)) calc(-1 * var(--s2));
     }
   }
   @media (max-width: 61.99em) {

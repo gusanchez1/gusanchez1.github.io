@@ -48,6 +48,8 @@ export function criarEsquema<T extends z.ZodType>(imagem: () => T) {
       .optional(),
     decisoes: itens.optional(),
     evidencias: itens.optional(),
+    /** Comparação entre versões do mesmo projeto. */
+    evolucao: itens.optional(),
     situacao: textos.optional(),
   });
 
@@ -67,7 +69,7 @@ export function criarEsquema<T extends z.ZodType>(imagem: () => T) {
     ordem: z.number().int(),
     destaque: z.boolean(),
     nome: texto,
-    tipo: z.enum(['cliente', 'proprio', 'estudo']),
+    tipo: z.enum(['cliente', 'proprio', 'estudo', 'academico']),
     estado: z.enum(['em-producao', 'em-desenvolvimento', 'concluido']),
     tecnologias: textos.optional(),
     site: z.url({ protocol: /^https$/ }).optional(),
@@ -84,7 +86,7 @@ export function criarEsquema<T extends z.ZodType>(imagem: () => T) {
           /** Bloco da seção de telas do estudo de caso. */
           grupo: identificador.optional(),
           /** Captura feita em ambiente demonstrativo: o tipo escolhe o aviso mostrado junto dela. */
-          demonstracao: z.enum(['site', 'agendamento', 'painel']).optional(),
+          demonstracao: z.enum(['site', 'agendamento', 'painel', 'sistema']).optional(),
           desktop: variante.extend({ legenda: bilingue }),
           mobile: variante.optional(),
           /** Telas individuais de uma composição, abertas uma a uma. */

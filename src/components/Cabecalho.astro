@@ -43,6 +43,16 @@ const atual = (p: Pagina) => (pagina === p ? 'page' : p === 'projetos' && pagina
 </script>
 
 <style is:global>
+  /* --topo-fixo é o espaço que a barra cobre: zero quando ela rola junto com a página. */
+  :root {
+    --topo-linha: 4.25rem;
+    --topo-fixo: 0px;
+  }
+  @media (max-width: 30em) {
+    :root {
+      --topo-linha: 3.5rem;
+    }
+  }
   .topo {
     position: relative;
     z-index: 10;
@@ -54,7 +64,7 @@ const atual = (p: Pagina) => (pagina === p ? 'page' : p === 'projetos' && pagina
     flex-wrap: wrap;
     align-items: center;
     column-gap: var(--s5);
-    min-height: 4.25rem;
+    min-height: var(--topo-linha);
   }
   .marca {
     display: inline-flex;
@@ -156,9 +166,19 @@ const atual = (p: Pagina) => (pagina === p ? 'page' : p === 'projetos' && pagina
     .js .nav {
       display: none;
     }
+    /* Aberto, o menu fica sobre o conteúdo: a página não se desloca, em qualquer ponto da rolagem. */
     .js .topo.is-aberto .nav {
       display: block;
-      padding-block: var(--s3) var(--s5);
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      padding: 0 var(--gutter) var(--s5);
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .js .topo.is-aberto .nav ul {
+      padding-top: var(--s3);
       border-top: 1px solid var(--line);
     }
     .nav ul {
@@ -183,11 +203,6 @@ const atual = (p: Pagina) => (pagina === p ? 'page' : p === 'projetos' && pagina
       margin-top: var(--s4);
     }
   }
-  @media (max-width: 30em) {
-    .topo__dentro {
-      min-height: 3.5rem;
-    }
-  }
   @media (max-width: 26em) {
     .topo__dentro {
       column-gap: var(--s2);
@@ -197,6 +212,40 @@ const atual = (p: Pagina) => (pagina === p ? 'page' : p === 'projetos' && pagina
     }
     .topo__acoes {
       gap: 0;
+    }
+  }
+
+  /* O que está na própria barra já está visível: sem isto, focar um item dela rolaria a página. */
+  .topo :is(a, button) {
+    scroll-margin-top: calc(-1 * (var(--topo-fixo) + var(--s5)));
+  }
+
+  /*
+   * Barra fixa. Em janelas muito baixas (ou com zoom alto) ela rola com a página, para não tomar a tela.
+   * No celular sem JavaScript o menu fica sempre aberto, então também não é fixada.
+   */
+  @media (min-height: 22em) {
+    .js .topo {
+      position: sticky;
+      top: 0;
+    }
+    html.js {
+      --topo-fixo: calc(var(--topo-linha) + 1px);
+    }
+    .js .topo.is-aberto .nav {
+      max-height: calc(100vh - var(--topo-fixo));
+      max-height: calc(100dvh - var(--topo-fixo));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+  }
+  @media (min-height: 22em) and (min-width: 57.5em) {
+    .topo {
+      position: sticky;
+      top: 0;
+    }
+    html {
+      --topo-fixo: calc(var(--topo-linha) + 1px);
     }
   }
 </style>

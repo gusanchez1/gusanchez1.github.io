@@ -24,7 +24,7 @@ const RESOLUCOES = [
 ] as const;
 
 for (const [largura, altura] of RESOLUCOES) {
-  test(`sem rolagem horizontal nas 12 páginas · ${largura}×${altura}`, async ({ page }) => {
+  test(`sem rolagem horizontal nas 14 páginas · ${largura}×${altura}`, async ({ page }) => {
     await page.setViewportSize({ width: largura, height: altura });
     const achados: string[] = [];
     for (const [idioma, nome, rota] of PAGINAS) {

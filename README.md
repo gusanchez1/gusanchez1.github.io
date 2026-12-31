@@ -54,6 +54,7 @@ tests/                unidade, site gerado (dist) e navegador (e2e)
 
 - `publicado: false` mantém o projeto fora do site.
 - Exatamente um projeto publicado tem `destaque: true`; os demais seguem a `ordem`.
+- `tipo` é `cliente`, `proprio`, `estudo` ou `academico`; o estudo de caso aceita a seção opcional `evolucao`, para comparar versões.
 - Só `resumo` e `slug` são obrigatórios em `textos`. O que faltar não aparece.
 - A página de estudo de caso só existe quando há `textos.<idioma>.caso`, nos dois idiomas.
 - Para autorizar a publicação, inclua o `<id>` em `projetosAutorizados`, em `liberacao.json`.
@@ -64,7 +65,7 @@ tests/                unidade, site gerado (dist) e navegador (e2e)
 - `mobile` é a versão para celular em pé, com `alt` próprio; sem ela, o celular recebe a de computador.
 - `completa` é a imagem aberta ao ampliar, quando for diferente da maior fonte.
 - `aba` faz a imagem aparecer nos botões da vitrine; `capa` marca a abertura do estudo de caso; `grupo` a coloca em um bloco da seção de telas.
-- `demonstracao` (`site`, `agendamento` ou `painel`) mostra junto o aviso de dados fictícios.
+- `demonstracao` (`site`, `agendamento`, `painel` ou `sistema`) mostra junto o aviso de dados fictícios.
 - `detalhes` lista telas individuais de uma composição, abertas uma a uma.
 
 Depois, registre os arquivos no manifesto (abaixo).
