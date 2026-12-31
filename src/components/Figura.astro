@@ -21,7 +21,8 @@ const { desktop, mobile } = imagem;
 // Celular em pé. A outra variante recebe um ponto transparente, e assim não baixa nada à toa.
 const ESTREITA = '(max-width: 40em) and (orientation: portrait)';
 const VAZIO = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
-const aviso = imagem.demonstracao ? (curto ? t.demonstracaoCurta : t.demonstracao[imagem.demonstracao]) : '';
+const avisoCurto = imagem.demonstracao === 'sistema' ? t.demonstracaoCurtaSistema : t.demonstracaoCurta;
+const aviso = imagem.demonstracao ? (curto ? avisoCurto : t.demonstracao[imagem.demonstracao]) : '';
 
 const versoes = [
   { nome: 'larga', dados: desktop, legenda: desktop.legenda[idioma], outra: ESTREITA, larguras: tamanhos },
@@ -73,7 +74,7 @@ const versoes = [
             const arquivo = d.arquivo as ImageMetadata;
             return (
               <li>
-                <a class="link" href={arquivo.src} data-ampliar data-retrato="" data-alt={d.alt[idioma]} data-legenda={[d.rotulo[idioma], imagem.demonstracao && t.demonstracaoCurta].filter(Boolean).join('. ')}>
+                <a class="link" href={arquivo.src} data-ampliar data-retrato="" data-alt={d.alt[idioma]} data-legenda={[d.rotulo[idioma], imagem.demonstracao && avisoCurto].filter(Boolean).join('. ')}>
                   {d.rotulo[idioma]}<span class="sr-only">: {t.ampliar}</span>
                 </a>
               </li>

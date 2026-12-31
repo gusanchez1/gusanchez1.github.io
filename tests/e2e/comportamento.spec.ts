@@ -245,6 +245,71 @@ test.describe('vitrine', () => {
   });
 });
 
+test.describe('dois projetos', () => {
+  for (const [home, lista, caso, outroCaso] of [
+    ['/', '/projetos/', '/projetos/pilotagem/', '/en/projects/pilotagem/'],
+    ['/en/', '/en/projects/', '/en/projects/pilotagem/', '/projetos/pilotagem/'],
+  ] as const) {
+    test(`Nardelli segue como destaque único e o Pilotagem é o segundo · ${home}`, async ({ page }) => {
+      for (const rota of [home, lista]) {
+        await page.goto(rota);
+        await expect(page.locator('.palco__grade, .destaque')).toHaveCount(1);
+        await expect(page.locator('.palco__grade, .destaque')).toHaveAttribute('id', 'nardelli-barber');
+        await expect(page.locator('li.outro')).toHaveCount(1);
+        await expect(page.locator(`li.outro#pilotagem a[href="${caso}"]`)).toBeVisible();
+      }
+    });
+
+    test(`estudo de caso do Pilotagem: sem código, site ou vídeo, com capa e seis telas · ${caso}`, async ({ page }) => {
+      await page.goto(caso);
+      await expect(page.locator('main a[target="_blank"]')).toHaveCount(0);
+      await expect(page.locator('main figure .tela__ampliar:visible img')).toHaveCount(7);
+      await expect(page.locator('.grupo h3')).toHaveCount(3);
+      await expect(page.locator('#evolucao dt')).toHaveCount(7);
+      await expect(page.locator('.telas__aviso')).toContainText(/fictíci|fictional/);
+      await page.locator('[data-idioma]').click();
+      await expect(page).toHaveURL(new RegExp(`${outroCaso}$`));
+    });
+  }
+
+  test('a troca de idioma mantém a seção nova', async ({ page }) => {
+    await page.goto('/projetos/pilotagem/#evolucao');
+    await page.locator('[data-idioma]').click();
+    await expect(page).toHaveURL(/\/en\/projects\/pilotagem\/#evolucao$/);
+  });
+
+  test('capa: no celular em pé aparece a captura de celular, sem passar do tamanho original', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/projetos/pilotagem/');
+    const img = page.locator('.abre figure img:visible');
+    await expect(img).toHaveAttribute('src', /visao-geral-celular/);
+    expect(await img.evaluate((i) => i.getBoundingClientRect().width)).toBeLessThanOrEqual(390);
+  });
+
+  test('ampliação por teclado no Pilotagem: abre, fecha com Esc e devolve o foco', async ({ page }) => {
+    await page.goto('/projetos/pilotagem/');
+    const link = page.locator('#telas [data-ampliar]:visible').first();
+    await link.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('[data-zoom]')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('[data-zoom]')).toBeHidden();
+    await expect(link).toBeFocused();
+  });
+
+  for (const [rota, destino] of [['/', '/projetos/pilotagem/'], ['/en/', '/en/projects/pilotagem/']] as const) {
+    test(`competências levam às seções do Pilotagem · ${rota}`, async ({ page }) => {
+      await page.goto(rota);
+      for (const ancora of ['tecnico', 'evidencias']) {
+        const link = page.locator(`.aplicadas a[href="${destino}#${ancora}"]`);
+        await expect(link).toHaveCount(1);
+      }
+      await page.goto(`${destino}#evidencias`);
+      await expect(page.locator('#evidencias')).toBeInViewport();
+    });
+  }
+});
+
 test.describe('imagem ampliada', () => {
   test('abre por clique e teclado; Esc, botão e fundo fecham; o foco volta', async ({ page }) => {
     await page.goto('/projetos/nardelli-barber/');

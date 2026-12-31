@@ -1,5 +1,5 @@
 {
-  "liberado": true,
+  "liberado": false,
   "confirmacoes": {
     "publicacaoAprovada": true,
     "capturasDefinitivasAprovadas": true,
@@ -8,9 +8,10 @@
     "curriculosRevisados": true,
     "validacaoEmDispositivoReal": true,
     "auditoriaFinal": true,
-    "workflowRemotoConferido": true
+    "workflowRemotoConferido": false
   },
   "projetosAutorizados": {
-    "nardelli-barber": true
+    "nardelli-barber": true,
+    "pilotagem": true
   }
 }

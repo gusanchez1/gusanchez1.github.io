@@ -1,0 +1,573 @@
+{
+  "publicado": true,
+  "ordem": 2,
+  "destaque": false,
+  "nome": "Pilotagem",
+  "tipo": "academico",
+  "estado": "concluido",
+  "tecnologias": [
+    "React",
+    "Vite",
+    "JavaScript",
+    "Tailwind CSS",
+    "Node.js",
+    "Express",
+    "MongoDB",
+    "Mongoose",
+    "JWT",
+    "Playwright"
+  ],
+  "imagens": [
+    {
+      "id": "visao-geral",
+      "capa": true,
+      "demonstracao": "sistema",
+      "desktop": {
+        "fontes": [
+          "../../assets/img/pilotagem/visao-geral-640w.webp",
+          "../../assets/img/pilotagem/visao-geral-960w.webp",
+          "../../assets/img/pilotagem/visao-geral-1440w.webp"
+        ],
+        "alt": {
+          "pt": "Painel do sistema no computador: menu lateral, lista de alertas, quadro financeiro com recebido, despesas e resultado, e os próximos agendamentos",
+          "en": "System dashboard on a desktop, in Portuguese: side menu, alert list, financial summary with cash received, expenses, and operating result, and upcoming appointments"
+        },
+        "legenda": {
+          "pt": "Visão geral financeira e operacional.",
+          "en": "Financial and operations overview."
+        }
+      },
+      "mobile": {
+        "fontes": [
+          "../../assets/img/pilotagem/visao-geral-celular-390w.webp"
+        ],
+        "alt": {
+          "pt": "Painel no celular: quadro financeiro com recebido, despesas, resultado, vendido, a receber e em atraso, seguido dos alertas",
+          "en": "Dashboard on a phone, in Portuguese: financial summary with received, expenses, result, sales, receivables, and overdue amounts, followed by alerts"
+        },
+        "legenda": {
+          "pt": "A visão geral no celular.",
+          "en": "The overview on a phone."
+        }
+      }
+    },
+    {
+      "id": "agenda",
+      "grupo": "operacao",
+      "demonstracao": "sistema",
+      "desktop": {
+        "fontes": [
+          "../../assets/img/pilotagem/agenda-semana-640w.webp",
+          "../../assets/img/pilotagem/agenda-semana-960w.webp",
+          "../../assets/img/pilotagem/agenda-semana-1440w.webp"
+        ],
+        "alt": {
+          "pt": "Agenda semanal com sessões coloridas por instrutor; clientes confidenciais aparecem com cadeado e nome de exibição",
+          "en": "Weekly schedule with sessions color-coded by instructor; confidential clients appear with a lock icon and a display name"
+        },
+        "legenda": {
+          "pt": "A semana, com clientes confidenciais identificados só pelo nome de exibição.",
+          "en": "The week view, with confidential clients identified only by display name."
+        }
+      }
+    },
+    {
+      "id": "reservas",
+      "grupo": "operacao",
+      "demonstracao": "sistema",
+      "desktop": {
+        "fontes": [
+          "../../assets/img/pilotagem/reservas-640w.webp",
+          "../../assets/img/pilotagem/reservas-960w.webp",
+          "../../assets/img/pilotagem/reservas-1440w.webp"
+        ],
+        "alt": {
+          "pt": "Quadro do dia com salas e simuladores em linhas e os horários reservados ao longo do dia",
+          "en": "Day board with rooms and simulators as rows and booked time slots across the day"
+        },
+        "legenda": {
+          "pt": "Salas e simuladores lado a lado no quadro do dia.",
+          "en": "Rooms and simulators side by side on the day board."
+        }
+      }
+    },
+    {
+      "id": "venda",
+      "grupo": "financeiro",
+      "demonstracao": "sistema",
+      "desktop": {
+        "fontes": [
+          "../../assets/img/pilotagem/venda-pacote-640w.webp",
+          "../../assets/img/pilotagem/venda-pacote-960w.webp",
+          "../../assets/img/pilotagem/venda-pacote-1440w.webp"
+        ],
+        "alt": {
+          "pt": "Detalhe de uma venda de pacote: valores contratado, recebido, programado e pendente, três parcelas, saldo de sessões e agendamentos vinculados",
+          "en": "Package sale detail: contracted, received, scheduled, and outstanding amounts, three installments, session balance, and linked appointments"
+        },
+        "legenda": {
+          "pt": "Venda de pacote com parcelas e saldo de sessões.",
+          "en": "A package sale with installments and session balance."
+        }
+      }
+    },
+    {
+      "id": "relatorios",
+      "grupo": "financeiro",
+      "demonstracao": "sistema",
+      "desktop": {
+        "fontes": [
+          "../../assets/img/pilotagem/relatorios-640w.webp",
+          "../../assets/img/pilotagem/relatorios-960w.webp",
+          "../../assets/img/pilotagem/relatorios-1440w.webp"
+        ],
+        "alt": {
+          "pt": "Relatório de vendas por modalidade no mês, com quantidades, faturamento, percentuais e botões de exportação CSV e PDF",
+          "en": "Monthly sales report by service type, with quantities, revenue, percentages, and CSV and PDF export buttons"
+        },
+        "legenda": {
+          "pt": "Relatórios por período, com exportação em CSV e PDF. Valores demonstrativos.",
+          "en": "Reports by period, with CSV and PDF export. Demo figures."
+        }
+      }
+    },
+    {
+      "id": "portal",
+      "grupo": "controle",
+      "demonstracao": "sistema",
+      "desktop": {
+        "fontes": [
+          "../../assets/img/pilotagem/portal-instrutor-390w.webp"
+        ],
+        "alt": {
+          "pt": "Portal do instrutor no celular: resumo do dia e duas sessões, uma em andamento com botão de concluir e outra marcada como não comparecimento",
+          "en": "Instructor portal on a phone, in Portuguese: day summary and two sessions, one in progress with a complete button and one marked as a no-show"
+        },
+        "legenda": {
+          "pt": "Portal do instrutor no celular, sem dados financeiros.",
+          "en": "The instructor portal on a phone, with no financial data."
+        }
+      }
+    },
+    {
+      "id": "auditoria",
+      "grupo": "controle",
+      "demonstracao": "sistema",
+      "desktop": {
+        "fontes": [
+          "../../assets/img/pilotagem/auditoria-640w.webp",
+          "../../assets/img/pilotagem/auditoria-960w.webp",
+          "../../assets/img/pilotagem/auditoria-1440w.webp"
+        ],
+        "alt": {
+          "pt": "Trilha de auditoria com data, usuário, operação e descrição: mudança de status, revelação de dados de cliente confidencial e recebimento desfeito",
+          "en": "Audit trail with date, user, operation, and description: a status change, access to confidential client data, and a reversed payment entry"
+        },
+        "legenda": {
+          "pt": "Auditoria de recebimentos, correções e acesso a dados confidenciais.",
+          "en": "Audit trail of payments, corrections, and access to confidential data."
+        }
+      }
+    }
+  ],
+  "textos": {
+    "pt": {
+      "slug": "pilotagem",
+      "resumo": "Sistema de gestão financeira e operacional para uma academia fictícia de automobilismo. Nasceu como projeto acadêmico e evoluiu com foco em integridade de dados, regras de negócio, experiência de uso e testes automatizados.",
+      "aviso": "Demonstração em ambiente local.",
+      "caso": {
+        "ficha": [
+          [
+            "Tipo",
+            "Projeto acadêmico evoluído · aplicação web full stack"
+          ],
+          [
+            "Situação",
+            "Evolução concluída em 30/12/2026. Não comercial e não publicado em produção"
+          ],
+          [
+            "Período",
+            "nov.–dez. 2026"
+          ],
+          [
+            "Meu papel",
+            "Condução do desenvolvimento, decisões técnicas, regras de negócio e validação"
+          ],
+          [
+            "Uso de IA",
+            "Desenvolvimento assistido, com Claude Code"
+          ]
+        ],
+        "problema": "A operação imaginada dependia de calendário, grupo de mensagens, sistema financeiro e planilhas separados. Os riscos: dois compromissos no mesmo simulador, sessões de pacote contadas errado e falta de clareza sobre o que foi vendido, o que entrou e o que falta receber.",
+        "solucao": "Um sistema interno que reúne agenda, salas, simuladores, instrutores, vendas, pagamentos, despesas e relatórios, com acesso definido pelo perfil de cada pessoa.",
+        "notaCapturas": "A interface é em português. As telas são de um ambiente local, e as datas de 2027 são simuladas pela demonstração.",
+        "funcionalidades": [
+          {
+            "titulo": "Operação",
+            "itens": [
+              "Agenda por dia, semana, mês e lista",
+              "Reserva de salas e simuladores",
+              "Gestão de clientes e instrutores",
+              "Portal do instrutor"
+            ]
+          },
+          {
+            "titulo": "Financeiro e gestão",
+            "itens": [
+              "Vendas, recebimentos e parcelas",
+              "Pacotes com saldo de sessões",
+              "Despesas",
+              "Painel e relatórios com exportação em PDF e CSV",
+              "Auditoria e controle de acesso por perfil"
+            ]
+          }
+        ],
+        "participacao": [
+          "Fui responsável pela condução do desenvolvimento do software, pela escolha da stack, pelas decisões técnicas, pela definição das regras de negócio e pela validação das funcionalidades, utilizando o Claude Code como ferramenta de implementação assistida.",
+          "A versão original foi desenvolvida em contexto acadêmico. Participei do levantamento e da validação dos requisitos em conjunto com uma colega da equipe, e a equipe contribuiu no artigo, nas sugestões, nos materiais acadêmicos e na apresentação.",
+          "Após a entrega acadêmica, conduzi a evolução técnica e visual do sistema, utilizando o Claude Code para implementação e testes e o ChatGPT para revisões técnicas externas, auditorias e apoio às decisões de arquitetura."
+        ],
+        "arquitetura": {
+          "rotulo": "Diagrama da arquitetura: uma aplicação React, com a área de gestão e o portal do instrutor, chama uma API REST em Node.js e Express, que confere permissões, aplica as regras de negócio e grava no MongoDB em transações.",
+          "cliente": "Navegador",
+          "aplicacao": "Uma única aplicação React",
+          "nos": [
+            {
+              "nome": "Gestão",
+              "tec": "React",
+              "desc": "Painel, agenda, vendas e relatórios"
+            },
+            {
+              "nome": "Portal do instrutor",
+              "tec": "React",
+              "desc": "Sessões do dia, sem valores"
+            }
+          ],
+          "chamada": "REST, JSON e JWT",
+          "api": {
+            "nome": "API REST",
+            "tec": "Node.js + Express",
+            "itens": [
+              {
+                "titulo": "Autorização",
+                "texto": "Permissões conferidas no servidor"
+              },
+              {
+                "titulo": "Regras de negócio",
+                "texto": "Agenda, financeiro, pacotes e privacidade"
+              },
+              {
+                "titulo": "Unidade de trabalho",
+                "texto": "Transação, guardas e idempotência"
+              }
+            ]
+          },
+          "acesso": "Mongoose",
+          "banco": {
+            "nome": "MongoDB",
+            "desc": "Replica set de um nó, com transações"
+          },
+          "nota": "A demonstração roda somente no próprio computador. Um nó de banco não oferece alta disponibilidade."
+        },
+        "decisoes": [
+          {
+            "titulo": "Gravar tudo ou nada",
+            "texto": "Venda, parcelas e auditoria passam por transações. Há testes que injetam falhas nas gravações e interrompem o processo no meio."
+          },
+          {
+            "titulo": "Operações concorrentes",
+            "texto": "Operações concorrentes que afetam a mesma regra de negócio utilizam guardas compartilhadas e transações para detectar conflitos e preservar a consistência dos dados. Em um conflito transitório, a operação é refeita e as regras são conferidas de novo."
+          },
+          {
+            "titulo": "Reenvio nos fluxos protegidos",
+            "texto": "Uma chave de idempotência, gravada na mesma transação, devolve o registro original em vez de criar outro, inclusive depois de recarregar a página."
+          },
+          {
+            "titulo": "Estados financeiros",
+            "texto": "Cancelar uma cobrança, estornar um valor recebido e corrigir um lançamento são operações diferentes, cada uma com suas permissões e seu registro."
+          },
+          {
+            "titulo": "Sessões de pacote",
+            "texto": "O saldo é calculado a partir dos agendamentos. Uma sessão consumida não volta para o saldo por uma sequência de mudanças de status."
+          },
+          {
+            "titulo": "Privacidade",
+            "texto": "A máscara de clientes confidenciais é aplicada no servidor, e revelar os dados gera um registro de auditoria. A proteção tem limites."
+          }
+        ],
+        "evolucao": [
+          {
+            "titulo": "Gravações compostas",
+            "texto": "Antes, sem transações. Agora, transações em replica set."
+          },
+          {
+            "titulo": "Concorrência",
+            "texto": "Antes, locks na agenda. Agora, locks e guardas na agenda e no financeiro."
+          },
+          {
+            "titulo": "Reenvio de formulários",
+            "texto": "Antes, podia duplicar. Agora, chave de idempotência nos fluxos protegidos."
+          },
+          {
+            "titulo": "Pacotes",
+            "texto": "Antes, saldo sem regras de cancelamento. Agora, bloqueios aplicados no servidor."
+          },
+          {
+            "titulo": "Privacidade",
+            "texto": "Antes, máscara na apresentação. Agora, também em textos livres, erros, PDF e comprovantes."
+          },
+          {
+            "titulo": "Testes",
+            "texto": "Antes, 46 casos no servidor e nenhum de interface. Agora, mais de 400 no servidor e testes de interface com Playwright."
+          },
+          {
+            "titulo": "Demonstração",
+            "texto": "Antes, instalação manual. Agora, um comando, em ambiente isolado."
+          }
+        ],
+        "evidencias": [
+          {
+            "titulo": "Versão final",
+            "texto": "Commit c5d1dac, de 30/12/2026, com validações de nomes e textos aprimoradas. Testes de interface: 126 de 126. Testes do servidor: 446 de 446, executados sobre o mesmo código antes do commit. Lint e build sem erros."
+          },
+          {
+            "titulo": "Responsividade",
+            "texto": "Telas das 17 rotas verificadas em sete resoluções, sem defeito de layout nas verificações feitas. A checagem foi automática, com revisão visual em parte das larguras."
+          },
+          {
+            "titulo": "Entrega anterior do mesmo dia",
+            "texto": "Antes do ajuste nas validações: 20 de 20 cenários históricos; 26 de 26 no Chrome, no Firefox e no WebKit; demonstração limpa com 13 fluxos, sem erros nem avisos no verificador de integridade; npm audit de produção sem vulnerabilidades conhecidas. As suítes se sobrepõem em parte e não devem ser somadas."
+          },
+          {
+            "titulo": "Revisões",
+            "texto": "Os testes foram executados com o Claude Code. A revisão externa com o ChatGPT foi estática, sobre o material entregue, anterior ao ajuste nas validações."
+          }
+        ],
+        "situacao": [
+          "Projeto encerrado: banco local de um nó, sem alta disponibilidade, backup ou monitoração.",
+          "Sem HTTPS próprio nem criptografia de comprovantes.",
+          "A proteção de clientes confidenciais não alcança apelidos, referências indiretas nem o conteúdo de anexos. Não houve avaliação de conformidade com a LGPD.",
+          "Sem validação em Safari, em aparelhos reais, com leitor de tela, em macOS ou em Linux.",
+          "Ferramentas de desenvolvimento ainda têm alertas de dependência.",
+          "Código-fonte privado e sem demonstração pública. A academia e os registros são fictícios, e os valores são demonstrativos."
+        ],
+        "telas": [
+          {
+            "id": "operacao",
+            "titulo": "Operação",
+            "texto": "Agenda e reservas conferem instrutor, sala e equipamento antes de salvar."
+          },
+          {
+            "id": "financeiro",
+            "titulo": "Financeiro",
+            "texto": "Contratado, recebido e programado aparecem separados. Os valores são demonstrativos, não resultados comerciais reais."
+          },
+          {
+            "id": "controle",
+            "titulo": "Controle de acesso",
+            "texto": "Cada perfil vê o que precisa, e ações sensíveis ficam registradas."
+          }
+        ]
+      }
+    },
+    "en": {
+      "slug": "pilotagem",
+      "resumo": "Financial and operations management system for a fictional motorsport academy. It started as an academic project and was then extended with a focus on data integrity, business rules, user experience, and automated testing.",
+      "aviso": "Local demo only.",
+      "caso": {
+        "ficha": [
+          [
+            "Type",
+            "Academic project, extended version · full stack web application"
+          ],
+          [
+            "Status",
+            "Extended work completed Dec 30, 2026. Non-commercial and not deployed to production"
+          ],
+          [
+            "Timeline",
+            "Nov–Dec 2026"
+          ],
+          [
+            "My role",
+            "Led development, technical decisions, business rules, and validation"
+          ],
+          [
+            "AI use",
+            "AI-assisted development, with Claude Code"
+          ]
+        ],
+        "problema": "The hypothetical business operation relied on a calendar, a group chat, a finance tool, and spreadsheets, all disconnected. The risks: two bookings on the same simulator, miscounted package sessions, and no clear view of what had been sold, what had been collected, and what was still due.",
+        "solucao": "An internal system that brings together scheduling, rooms, simulators, instructors, sales, payments, expenses, and reports, with access based on each person’s role.",
+        "notaCapturas": "The interface is in Portuguese. Screens come from a local environment, and the 2027 dates are simulated by the demo.",
+        "funcionalidades": [
+          {
+            "titulo": "Operations",
+            "itens": [
+              "Day, week, month, and list schedule views",
+              "Room and simulator reservations",
+              "Client and instructor management",
+              "Instructor portal"
+            ]
+          },
+          {
+            "titulo": "Finance and management",
+            "itens": [
+              "Sales, payments, and installments",
+              "Packages with session balances",
+              "Expenses",
+              "Dashboard and reports with PDF and CSV export",
+              "Audit log and role-based access control"
+            ]
+          }
+        ],
+        "participacao": [
+          "I led the software development, chose the stack, made the technical decisions, defined the business rules, and validated the features, using Claude Code for AI-assisted implementation.",
+          "The original version was built as an academic project. I gathered and validated the requirements together with a teammate, and the team contributed to the paper, suggestions, academic materials, and the presentation.",
+          "After the academic delivery, I led the technical and visual redevelopment of the system, using Claude Code for implementation and testing, and ChatGPT for external technical reviews, audits, and support with architecture decisions."
+        ],
+        "arquitetura": {
+          "rotulo": "Architecture diagram: a single React application, with a management area and an instructor portal, calls a REST API built with Node.js and Express, which checks permissions, applies business rules, and writes to MongoDB in transactions.",
+          "cliente": "Browser",
+          "aplicacao": "A single React application",
+          "nos": [
+            {
+              "nome": "Management",
+              "tec": "React",
+              "desc": "Dashboard, schedule, sales, and reports"
+            },
+            {
+              "nome": "Instructor portal",
+              "tec": "React",
+              "desc": "The day’s sessions, without amounts"
+            }
+          ],
+          "chamada": "REST, JSON, and JWT",
+          "api": {
+            "nome": "REST API",
+            "tec": "Node.js + Express",
+            "itens": [
+              {
+                "titulo": "Authorization",
+                "texto": "Permissions checked on the server"
+              },
+              {
+                "titulo": "Business rules",
+                "texto": "Scheduling, finance, packages, and privacy"
+              },
+              {
+                "titulo": "Unit of work",
+                "texto": "Transaction, guards, and idempotency"
+              }
+            ]
+          },
+          "acesso": "Mongoose",
+          "banco": {
+            "nome": "MongoDB",
+            "desc": "Single-node replica set, with transactions"
+          },
+          "nota": "The demo runs only on the local computer. A single database node does not provide high availability."
+        },
+        "decisoes": [
+          {
+            "titulo": "All or nothing",
+            "texto": "Sales, installments, and audit entries are written in transactions. Some tests inject write failures and kill the process midway."
+          },
+          {
+            "titulo": "Concurrent operations",
+            "texto": "Concurrent operations that affect the same business rule use shared guards and transactions to detect conflicts and keep the data consistent. After a transient conflict, the operation runs again and the rules are rechecked."
+          },
+          {
+            "titulo": "Retries on protected flows",
+            "texto": "An idempotency key, stored in the same transaction, returns the original record instead of creating another, even after a page reload."
+          },
+          {
+            "titulo": "Financial transaction lifecycle",
+            "texto": "Canceling a charge, refunding a received amount, and correcting an entry are different operations, each with its own permissions and audit record."
+          },
+          {
+            "titulo": "Package sessions",
+            "texto": "The balance is derived from appointments. A used session does not return to the balance through a sequence of status changes."
+          },
+          {
+            "titulo": "Privacy",
+            "texto": "Confidential client data is masked on the server, and audited access is required to reveal it. The protection has limits."
+          }
+        ],
+        "evolucao": [
+          {
+            "titulo": "Multi-step writes",
+            "texto": "Before: no transactions. Now: transactions on a replica set."
+          },
+          {
+            "titulo": "Concurrency",
+            "texto": "Before: locks on the schedule. Now: locks and guards on both scheduling and finance."
+          },
+          {
+            "titulo": "Form resubmission",
+            "texto": "Before: could create duplicates. Now: idempotency keys on protected flows."
+          },
+          {
+            "titulo": "Packages",
+            "texto": "Before: balances with no cancellation rules. Now: restrictions enforced by the server."
+          },
+          {
+            "titulo": "Privacy",
+            "texto": "Before: masking in the interface layer. Now: also in free text, error messages, PDFs, and receipts."
+          },
+          {
+            "titulo": "Testing",
+            "texto": "Before: 46 server test cases and no interface tests. Now: more than 400 on the server, plus Playwright interface tests."
+          },
+          {
+            "titulo": "Demo",
+            "texto": "Before: manual setup. Now: a single command, in an isolated environment."
+          }
+        ],
+        "evidencias": [
+          {
+            "titulo": "Final version",
+            "texto": "Commit c5d1dac, dated Dec 30, 2026, with improved validation of names and text fields. Interface tests: 126 of 126. Server tests: 446 of 446, run on the same code before the commit. Lint and build passed."
+          },
+          {
+            "titulo": "Responsive layout",
+            "texto": "Screens across all 17 routes checked at seven resolutions, with no layout defects found in those checks. The checks were automated, with visual review at some of the widths."
+          },
+          {
+            "titulo": "Earlier delivery, same day",
+            "texto": "Before the validation update: 20 of 20 historical scenarios; 26 of 26 on Chrome, Firefox, and WebKit; a clean demo with 13 flows and no errors or warnings from the integrity checker; no known vulnerabilities in the production npm audit. The suites partly overlap and should not be added up."
+          },
+          {
+            "titulo": "Reviews",
+            "texto": "Tests were run with Claude Code. The external review with ChatGPT was a static review of the delivered materials, done before the validation update."
+          }
+        ],
+        "situacao": [
+          "Project closed: single-node local database, with no high availability, backups, or monitoring.",
+          "No dedicated HTTPS configuration and no encryption of stored receipts.",
+          "Confidential client protection does not cover nicknames, indirect references, or the contents of attachments. No assessment against the LGPD (Brazil’s data protection law) was carried out.",
+          "Not validated on Safari, physical devices, screen readers, macOS, or Linux.",
+          "Development tools still have dependency alerts.",
+          "Private source code and no public demo. The academy and its records are fictional, and the amounts are for demonstration only."
+        ],
+        "telas": [
+          {
+            "id": "operacao",
+            "titulo": "Operations",
+            "texto": "Scheduling and reservations check instructor, room, and equipment availability before saving."
+          },
+          {
+            "id": "financeiro",
+            "titulo": "Finance",
+            "texto": "Contracted, received, and scheduled amounts are shown separately. These are demo figures, not real business results."
+          },
+          {
+            "id": "controle",
+            "titulo": "Access control",
+            "texto": "Each role sees what it needs, and sensitive actions are logged."
+          }
+        ]
+      }
+    }
+  }
+}

@@ -7,7 +7,7 @@
  */
 import { chromium, firefox, webkit } from '@playwright/test';
 import { spawn } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { linksQuebrados } from './artefato.ts';
 import { criarCopia } from './copia.ts';
@@ -53,6 +53,8 @@ for (const { nome, quantidade, destaque } of CENARIOS) {
   const c = criarCopia();
   let servidor: ReturnType<typeof spawn> | undefined;
   try {
+    // A contagem parte só do projeto em destaque: os outros projetos reais saem da cópia.
+    for (const f of readdirSync(join(c.dir, 'src/content/projetos'))) if (!DESTAQUE.endsWith(`/${f}`)) rmSync(join(c.dir, 'src/content/projetos', f));
     for (let n = 1; n < quantidade; n++) writeFileSync(join(c.dir, `src/content/projetos/fixture-${n}.json`), JSON.stringify(fixture(n)));
     if (destaque) {
       const dados = JSON.parse(readFileSync(join(c.dir, DESTAQUE), 'utf8'));

@@ -9,7 +9,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: var(--s5);
+  scroll-padding-top: calc(var(--topo-fixo) + var(--s5));
 }
 body {
   background: var(--bg);
